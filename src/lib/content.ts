@@ -81,6 +81,13 @@ export const SHOWS: Show[] = [
     video: "kanzlei",
   },
   {
+    city: "Afro Summer Jam 2026",
+    caption: "Live at Afro Summer Jam 2026. Watch the show on YouTube.",
+    insta: "https://youtu.be/UkSGfwrDQCM",
+    watchLabel: "Watch on YouTube",
+    video: "afro-summer-jam",
+  },
+  {
     city: "Zurich",
     caption:
       "It has been a long way from to where we are now, but it still feels like we haven’t gotten anywhere yet so we stay hungry and hungrier.",
@@ -93,6 +100,13 @@ export const SHOWS: Show[] = [
     insta: "https://www.instagram.com/reel/DLNdrX-qHWu/",
     video: "ins-3",
   },
+];
+
+/** Upcoming shows: names only until dates and venues are confirmed. */
+export const UPCOMING: { name: string; when: string }[] = [
+  { name: "Afro Summer Jam 2027", when: "Date and venue soon" },
+  { name: "Afro-Pfingsten", when: "Date and venue soon" },
+  { name: "Ghana Festival", when: "Date and venue soon" },
 ];
 
 export const STATS = [

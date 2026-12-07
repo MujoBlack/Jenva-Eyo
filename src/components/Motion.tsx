@@ -207,9 +207,32 @@ function footer() {
   }
 }
 
+function heroCover() {
+  // The hero is sticky for the whole page and later sections paint over it.
+  // Safari sometimes lets its video layer show through those sections, so once
+  // the next section fully covers the hero, hide it and pause its video.
+  const hero = document.querySelector<HTMLElement>("#hero");
+  const video = hero?.querySelector("video");
+  if (!hero) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const cover = (covered: boolean) => {
+    hero.style.visibility = covered ? "hidden" : "";
+    if (!video) return;
+    if (covered) video.pause();
+    else if (!reduce.matches) video.play().catch(() => {});
+  };
+  ScrollTrigger.create({
+    trigger: ".navigation-change-color",
+    start: "top top",
+    onEnter: () => cover(true),
+    onLeaveBack: () => cover(false),
+  });
+}
+
 export default function Motion() {
   useGSAP(() => {
     photoRing();
+    heroCover();
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", (context) => {
