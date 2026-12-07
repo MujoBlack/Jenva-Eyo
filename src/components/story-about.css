@@ -1,0 +1,179 @@
+/* "Our story": port of the 247artists.com About block (their rem = 18px). */
+.section.story.s-about {
+  --ink: #2a2119;
+  --cream: var(--_colors---bg--bg-1, #ebe8db);
+  position: relative;
+  z-index: 2;
+  padding: 292px 0;
+  overflow: hidden;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font--heading-sans);
+}
+/* The thin centre line that runs behind everything. */
+.s-about::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: -1;
+  width: 1px;
+  height: 100%;
+  background: var(--ink);
+}
+.s-about__container {
+  position: relative;
+  z-index: 0;
+  padding: 0 var(--_spacing---site-padding--main, 24px);
+}
+
+.s-about__header {
+  position: relative;
+  margin: 0 0 100px;
+  background: var(--cream);
+}
+.s-about__suptitle {
+  display: inline-block;
+  margin: 0 0 0.4em;
+  padding: 0.05em 0.35em;
+  border-radius: 999rem;
+  box-shadow: currentcolor 0 0 0 0.09rem;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.s-about__title {
+  margin: 0;
+  padding: 0 0 0.24em;
+  max-width: 7.125em;
+  font-family: var(--font--heading-serif);
+  font-size: min(200px, 10.4167vw);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+.s-about__title .line {
+  clip-path: inset(0 0 -0.105em);
+}
+.s-about__title .word {
+  will-change: transform;
+}
+
+.s-about__medias {
+  position: relative;
+  margin: 0 auto 316px;
+  width: min(58.333%, 1080px);
+}
+.s-about__medias::before,
+.s-about__video::before {
+  content: "";
+  display: block;
+  padding-top: 100%;
+}
+.s-about__video {
+  --clip-path: inset(0 50%);
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--ink);
+  clip-path: var(--clip-path);
+}
+.s-about__video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.s-about__video--1 {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.s-about__video--1::before {
+  display: none;
+}
+.s-about__video--2 {
+  --width: 29%;
+  top: 25%;
+  left: calc(100% - var(--width) * 0.5);
+  width: var(--width);
+}
+.s-about__video--3 {
+  --width: 22%;
+  top: 35%;
+  right: calc(100% - var(--width) * 0.5);
+  width: var(--width);
+}
+.s-about__video--4 {
+  --width: 23.15%;
+  top: 100%;
+  right: 57.5%;
+  margin-top: calc(var(--width) * -0.5);
+  width: var(--width);
+}
+
+.s-about__text {
+  position: relative;
+  margin: 0 auto;
+  padding: 0.625em 0;
+  max-width: 18.6875em;
+  background: var(--cream);
+  font-family: var(--font--heading-serif);
+  font-size: min(80px, 4.1667vw);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-indent: 1.425em;
+}
+.s-about__label {
+  display: inline-block;
+  margin: 0 0.1em;
+  padding: 0.05em 0.325em 0.1em;
+  border-radius: 999rem;
+  font-size: 0.806em;
+  font-weight: 500;
+  line-height: 1;
+  text-indent: 0;
+}
+.s-about__label--rhythm { background: #abf139; }
+.s-about__label--soul { background: #ffda3d; }
+.s-about__label--stories { background: #a67eff; }
+
+/* Reduced motion: everything visible, nothing moves. */
+.s-about.is-static .s-about__video {
+  clip-path: none;
+}
+
+@media (max-width: 1536px) {
+  .section.story.s-about { padding-top: 198px; }
+  .s-about__suptitle { font-size: 24px; }
+  .s-about__medias { margin-bottom: 234px; width: 59%; }
+}
+@media (max-width: 1280px) {
+  .section.story.s-about { padding: 144px 0 234px; }
+  .s-about__medias { margin-bottom: 180px; }
+  .s-about__text { font-size: 47px; }
+}
+@media (max-width: 987px) {
+  .section.story.s-about { padding: 198px 0 288px; }
+  .s-about__suptitle { font-size: 20px; }
+  .s-about__title { font-size: min(97px, 12.2656vw); }
+  .s-about__medias { margin-bottom: 144px; width: 70vw; }
+  .s-about__text { text-indent: 0; }
+}
+@media (max-width: 767px) {
+  .section.story.s-about { padding-bottom: 162px; }
+  .s-about__header { margin-bottom: 54px; }
+  .s-about__medias { margin-bottom: 90px; }
+}
+@media (max-width: 576px) {
+  .s-about__medias { width: 100%; }
+  .s-about__video--2 { --width: 37.5%; left: auto; right: 0; }
+  .s-about__video--3 { --width: 34%; right: auto; left: 0; }
+  .s-about__video--4 { --width: 30%; right: 30%; }
+  .s-about__text { font-size: 36px; }
+}

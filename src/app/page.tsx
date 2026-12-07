@@ -1,4 +1,5 @@
 import Motion from "@/components/Motion";
+import StoryAbout from "@/components/StoryAbout";
 import {
   Footer,
   Hero,
@@ -6,7 +7,6 @@ import {
   Navigation,
   Preloader,
   Signal,
-  Story,
   Tracks,
   Vibe,
 } from "@/components/Sections";
@@ -20,8 +20,8 @@ export default function Home() {
         <Hero />
         <Vibe />
         <Tracks />
+        <StoryAbout />
         <Lives />
-        <Story />
         <div className="mask">
           <Signal />
           <Footer />
