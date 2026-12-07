@@ -81,6 +81,14 @@ export const SHOWS: Show[] = [
     video: "kanzlei",
   },
   {
+    city: "Afro Summer Jam 2026",
+    caption: "Live at Afro Summer Jam 2026. Watch the full show on YouTube.",
+    // TODO: swap for the video's own link once we have it.
+    insta: "https://www.youtube.com/channel/UCIk-8VSdUkCnyP6rFASukwQ",
+    watchLabel: "Watch on YouTube",
+    video: "afro-summer-jam",
+  },
+  {
     city: "Zurich",
     caption:
       "It has been a long way from to where we are now, but it still feels like we haven’t gotten anywhere yet so we stay hungry and hungrier.",
