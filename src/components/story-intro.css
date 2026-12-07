@@ -1,0 +1,133 @@
+/* Lead-in to "Our story": port of the 247artists.com message block (their rem = 18px). */
+.s-intro {
+  --ink: #2a2119;
+  position: relative;
+  z-index: 2;
+  height: 800vh;
+  height: 800lvh;
+  background: #ffda3d;
+  color: var(--ink);
+  /* Clips the fixed layer below to this section: it is revealed like a curtain. */
+  clip-path: inset(0);
+  overflow: hidden;
+}
+.s-intro__inner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+}
+.s-intro__message {
+  position: absolute;
+  top: calc(50% - 0.9em);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 1.8em;
+  font-family: var(--font--heading-serif);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform;
+}
+.s-intro__text--big {
+  text-align: center;
+  white-space: nowrap;
+}
+.s-intro__message--1 {
+  font-size: min(146px, 7.6042vw);
+}
+.s-intro__message--1 .s-intro__text--big .word {
+  transform: scale(var(--scale, 2));
+  transform-origin: calc(var(--origin-x, 0px) + 50%) calc(var(--origin-y, 0px) + 50%);
+  will-change: transform;
+}
+.s-intro__text--small {
+  position: absolute;
+  bottom: 0.2em;
+  left: calc(50% + var(--small-x, var(--offset, 0px)) + 0.5em);
+  max-width: 15.5em;
+  font-family: var(--font--heading-sans);
+  font-size: 0.2325em;
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: 0;
+  text-align: left;
+}
+.s-intro__message--2 {
+  max-width: 7em;
+  font-size: min(206px, 10.73vw);
+  line-height: 0.9;
+}
+.s-intro__message--2 .js-s3-t1 { align-self: flex-start; }
+.s-intro__message--2 .js-s3-t2 { align-self: flex-end; white-space: nowrap; }
+.s-intro__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 987px) {
+  .s-intro__message {
+    width: calc(100% - 2 * var(--_spacing---site-padding--main, 24px));
+  }
+  .s-intro__message--1,
+  .s-intro__message--2 {
+    font-size: 15vw;
+  }
+  .s-intro__text--big {
+    white-space: normal;
+  }
+  .s-intro__text--small {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: 1em;
+    max-width: 17em;
+    font-size: max(0.2325em, 18px);
+  }
+}
+@media (max-width: 576px) {
+  .s-intro {
+    height: 500vh;
+    height: 500lvh;
+  }
+}
+
+/* Reduced motion: a plain block with both messages. */
+.s-intro.is-static {
+  height: auto;
+  clip-path: none;
+  padding: 160px 24px;
+}
+.s-intro.is-static .s-intro__inner,
+.s-intro.is-static .s-intro__message {
+  position: static;
+  height: auto;
+  transform: none;
+}
+.s-intro.is-static .s-intro__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+.s-intro.is-static .s-intro__text--small {
+  position: static;
+  margin-top: 1em;
+}
+.s-intro.is-static .word {
+  transform: none;
+}
+.s-intro.is-static .s-intro__canvas {
+  display: none;
+}

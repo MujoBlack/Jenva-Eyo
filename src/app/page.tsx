@@ -1,5 +1,6 @@
 import Motion from "@/components/Motion";
 import StoryAbout from "@/components/StoryAbout";
+import StoryIntro from "@/components/StoryIntro";
 import {
   Footer,
   Hero,
@@ -19,6 +20,7 @@ export default function Home() {
       <main>
         <Hero />
         <Vibe />
+        <StoryIntro />
         <StoryAbout />
         <Lives />
         <Tracks />
