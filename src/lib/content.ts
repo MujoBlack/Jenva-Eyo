@@ -95,6 +95,13 @@ export const SHOWS: Show[] = [
   },
 ];
 
+/** Upcoming shows: names only until dates and venues are confirmed. */
+export const UPCOMING: { name: string; when: string }[] = [
+  { name: "Afro Summer Jam 2027", when: "Date and venue soon" },
+  { name: "Afro-Pfingsten", when: "Date and venue soon" },
+  { name: "Ghana Festival", when: "Date and venue soon" },
+];
+
 export const STATS = [
   { value: "8", title: "Cities performed", note: "none forgotten, all inspired" },
   { value: "327", title: "Beats dropped", note: "each one louder than the last" },
