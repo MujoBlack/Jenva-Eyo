@@ -24,7 +24,7 @@ npm run lint
 | `src/app/page.tsx` | Page: preloader, hero, Vibe, Tracks, Lives, Story, Signal, footer |
 | `src/components/Sections.tsx` | Markup for each section |
 | `src/components/Motion.tsx` | All GSAP animations, with timings copied from the original site |
-| `src/components/LiveShows.tsx` | Berlin / Zurich / Geneva tabs (Flip highlight + sliding panels) |
+| `src/components/LiveShows.tsx` | Club Kanzlei / Zurich / Geneva tabs (Flip highlight + sliding panels) |
 | `src/components/Newsletter.tsx` | "Join the rhythm circle" form |
 | `src/app/api/subscribe/route.ts` | Newsletter endpoint |
 | `src/lib/content.ts` | Copy, links, images, stats |
