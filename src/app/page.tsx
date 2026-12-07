@@ -20,8 +20,8 @@ export default function Home() {
         <Hero />
         <Vibe />
         <StoryAbout />
-        <Tracks />
         <Lives />
+        <Tracks />
         <div className="mask">
           <Signal />
           <Footer />
