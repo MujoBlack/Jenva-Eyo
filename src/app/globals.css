@@ -60,3 +60,47 @@ button.tab-btn {
     display: none;
   }
 }
+
+/* Live Shows: swipe / drag / sideways scroll between shows. */
+.live-swipe {
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.live-swipe.is-dragging {
+  cursor: grabbing;
+}
+.live-swipe.is-dragging a {
+  pointer-events: none;
+}
+.live-swipe .panel.is-peek {
+  cursor: pointer;
+}
+.live-swipe .panel .panel-content {
+  transition: opacity 0.4s;
+}
+.live-swipe .panel.is-peek .panel-content {
+  opacity: 0.55;
+}
+.live-swipe video {
+  pointer-events: none;
+}
+.live-swipe-hint {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px var(--_spacing---spacing--80) 0;
+  font-family: var(--font--ui, "Geist Mono Variable", monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--_colors---color--dark);
+  opacity: 0.7;
+}
+@media screen and (max-width: 767px) {
+  .live-swipe-hint {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
