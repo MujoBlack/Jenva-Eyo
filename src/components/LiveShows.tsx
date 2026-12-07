@@ -10,7 +10,7 @@ import { SHOWS } from "@/lib/content";
 gsap.registerPlugin(Flip, useGSAP);
 
 /**
- * Berlin / Zurich / Geneva tabs. The yellow highlight pill moves to the
+ * Club Kanzlei / Zurich / Geneva tabs. The yellow highlight pill moves to the
  * clicked tab with Flip (0.4s, power1.inOut) and the panel track slides
  * by -100% per index (0.6s, power2.inOut), as on the original site.
  */
@@ -71,7 +71,7 @@ export default function LiveShows() {
                     )}
                   </div>
                   <a href={show.insta} target="_blank" rel="noopener" className="link-block w-inline-block">
-                    <h6 className="heading-405">Watch on Insta</h6>
+                    <h6 className="heading-405">{show.watchLabel ?? "Watch on Insta"}</h6>
                   </a>
                 </div>
                 <div className="absolute-video">

@@ -67,16 +67,18 @@ export type Show = {
   caption: string;
   mention?: { text: string; href: string; after: string };
   insta: string;
+  /** Link text; defaults to "Watch on Insta". */
+  watchLabel?: string;
   video: string;
 };
 
 export const SHOWS: Show[] = [
   {
-    city: "Berlin",
-    caption: "Berlin Energy Hits different, I felt so much love there❤️ many thanks to ",
-    mention: { text: "@humboldtforum", href: "https://www.instagram.com/humboldtforum/", after: " for having me." },
-    insta: "https://www.instagram.com/reel/DMVqOJHqHUl/",
-    video: "ins-1",
+    city: "Club Kanzlei",
+    caption: "Full live performance at Kanzlei Club, Zurich. Watch the whole set in 4K.",
+    insta: "https://youtu.be/u4l11pQgj48",
+    watchLabel: "Watch on YouTube",
+    video: "kanzlei",
   },
   {
     city: "Zurich",
