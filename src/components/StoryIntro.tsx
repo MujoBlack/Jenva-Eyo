@@ -194,18 +194,18 @@ export default function StoryIntro() {
   );
 
   return (
-    <section className="s-intro" ref={root} aria-label="Every big sound starts small. Then it got louder.">
+    <section className="s-intro" ref={root} aria-label="Talent is everywhere. But a chance to shine is not. Tugende. Let’s go.">
       <div className="s-intro__inner">
         <div className="s-intro__message s-intro__message--1" aria-hidden="true">
-          <div className="s-intro__text s-intro__text--big js-s1-t1">Every big sound</div>
-          <div className="s-intro__text s-intro__text--big js-s1-t2">starts small.</div>
+          <div className="s-intro__text s-intro__text--big js-s1-t1">Talent is</div>
+          <div className="s-intro__text s-intro__text--big js-s1-t2">everywhere.</div>
           <div className="s-intro__text s-intro__text--small js-s2">
-            From Kampala to 13 cities, one song and one stage at a time...
+            But a chance to shine isn’t. Some children only need a stage, and someone who believes in them...
           </div>
         </div>
         <div className="s-intro__message s-intro__message--2" aria-hidden="true">
-          <div className="s-intro__text js-s3-t1">Then it</div>
-          <div className="s-intro__text js-s3-t2">got louder...</div>
+          <div className="s-intro__text js-s3-t1">Tugende.</div>
+          <div className="s-intro__text js-s3-t2">Let’s go...</div>
         </div>
         <canvas className="s-intro__canvas" aria-hidden="true" />
       </div>
