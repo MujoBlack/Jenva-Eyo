@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { openVideo } from "./VideoLightbox";
 import "./story-about.css";
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
@@ -29,6 +30,9 @@ const MEDIA = [
 
 // TODO: swap for the Tugende donation page once there is one.
 const SUPPORT_HREF = "mailto:bookingsslfiq@gmail.com?subject=Supporting%20Tugende";
+
+// The full Tugende film ("Where Pan / Tugende") on YouTube.
+const FILM_ID = "1EuDQTnZ7kE";
 
 const SLICES = 15;
 const CORNER = 2;
@@ -232,7 +236,7 @@ export default function StoryAbout() {
     <section id="story" ref={root} className="section story s-about">
       <div className="s-about__container">
         <header className="s-about__header">
-          <h2 className="s-about__suptitle">Tugende</h2>
+          <h2 className="s-about__suptitle sticker">Tugende</h2>
           <p className="s-about__title">More than music.</p>
         </header>
 
@@ -252,6 +256,11 @@ export default function StoryAbout() {
                 preload="none"
                 aria-hidden="true"
               />
+              )}
+              {i === 0 && (
+                <button type="button" className="s-about__watch" onClick={() => openVideo(FILM_ID, "Where Pan / Tugende")}>
+                  <span className="s-about__watch-icon" aria-hidden="true">▶</span> Watch the film
+                </button>
               )}
             </div>
           ))}

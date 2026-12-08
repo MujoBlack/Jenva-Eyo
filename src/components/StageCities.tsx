@@ -127,7 +127,7 @@ export default function StageCities() {
     <section className="s-stage" ref={root}>
       <div className="s-stage__inner">
         <div className="s-stage__content">
-          <h2 className="s-stage__suptitle">On stage</h2>
+          <h2 className="s-stage__suptitle sticker sticker--cream">On stage</h2>
           <p className="s-stage__title">20 cities and counting</p>
           <p className="s-stage__text">
             From Kampala to Bern, Jenva’s sound has travelled to clubs, festivals and open-air stages across Africa

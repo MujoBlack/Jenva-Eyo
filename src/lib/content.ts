@@ -142,3 +142,24 @@ export const RING_IMAGES: Img[] = [
   m("img-9.jpg", 640, 640),
   m("becb5a0f-e06e-46dc-bc6a-fd5a2351883d.jpg", 1500, 2000),
 ];
+
+/** "Released": songs from YouTube (@JenvaEyo, @Jenvaaa) and Spotify, newest first. */
+export type Release = { slug: string; title: string; year: number; yt: string; line: string; spotify?: string };
+
+export const RELEASED: Release[] = [
+  { slug: "nice-to-see-you", title: "Nice To See You", year: 2026, yt: "gTlWZDJqRZc", line: "The new single, with Tee J. Out on Spotify.", spotify: "https://open.spotify.com/album/3oVKIJmSUFbnZAFSz6m0Zo" },
+  { slug: "tugende", title: "Where Pan / Tugende", year: 2026, yt: "1EuDQTnZ7kE", line: "Filmed with the Kibuli Kids dance crews." },
+  { slug: "be-my-lover", title: "Be My Lover For Life", year: 2026, yt: "eoqNVUdv5eo", line: "Official music video." },
+  { slug: "i-dont-go", title: "I Don't Go", year: 2025, yt: "1YWrAnxVvMI", line: "Official music video." },
+  { slug: "mapenzi", title: "Mapenzi", year: 2025, yt: "QFArjX002CY", line: "Official music video." },
+  { slug: "magical", title: "Magical", year: 2024, yt: "-5N7JQ_z4ew", line: "English, Swahili and Luganda. Filmed in Switzerland and Germany." },
+  { slug: "yeye", title: "YeYe", year: 2024, yt: "ShV0mFTrrmE", line: "Featuring $aiD." },
+];
+
+export const CHANNELS = {
+  youtube: "https://www.youtube.com/@JenvaEyo",
+  spotify: "https://open.spotify.com/artist/1pWcaVS7oJ3XLjKMk3dm11",
+  instagram: "https://www.instagram.com/jenvaa_/",
+  studio: "https://nileflowhouse.com",
+  booking: "bookingsslfiq@gmail.com",
+};

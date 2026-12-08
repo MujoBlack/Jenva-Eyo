@@ -252,3 +252,48 @@
 .s-about__video img {
   filter: saturate(0.75);
 }
+
+/* "Watch the film": opens the full Tugende video on YouTube. */
+.s-about__watch {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.7em 1.2em 0.72em 0.8em;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--_colors---color--yellow, #ffda3d);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font: 600 18px/1 var(--font--heading-sans);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.s-about__watch:hover,
+.s-about__watch:focus-visible {
+  transform: translate(calc(-50% - 2px), -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.s-about__watch:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+.s-about__watch-icon {
+  display: grid;
+  place-items: center;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--_colors---color--yellow, #ffda3d);
+  font-size: 0.7em;
+  padding-left: 0.15em;
+}
+@media (max-width: 576px) {
+  .s-about__watch { font-size: 15px; }
+}

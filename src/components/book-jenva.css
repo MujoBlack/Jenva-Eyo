@@ -1,0 +1,161 @@
+/* "Book Jenva": 247artists.com Memberships block, as booking packages. */
+.s-book {
+  --ink: #2a2119;
+  --cream: var(--_colors---bg--bg-1, #ebe8db);
+  --sun: var(--_colors---color--yellow, #ffda3d);
+  position: relative;
+  z-index: 2;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font--heading-sans);
+  padding: 140px var(--_spacing---site-padding--main, 24px) 180px;
+  overflow: hidden;
+}
+.s-book__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) 2fr;
+  gap: 48px;
+  align-items: start;
+}
+/* Thin vertical guide lines the cards hang on. */
+.s-book__cards::before {
+  content: "";
+  position: absolute;
+  inset: -140px 0 -180px;
+  background: linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / calc(100% / 3) 100%;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.s-book__head {
+  position: sticky;
+  top: 120px;
+}
+.s-book__sticker {
+  font-size: 24px;
+}
+.s-book__title {
+  margin: 0.3em 0 0.35em;
+  font-family: var(--font--heading-serif);
+  font-size: clamp(56px, 6.6vw, 120px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+.s-book__lede {
+  max-width: 22em;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.s-book__cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-book__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: 0 14px;
+  padding: 24px 22px 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 24px;
+  background: var(--acc);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.s-book__card:nth-child(2) { margin-top: 120px; }
+.s-book__card:nth-child(3) { margin-top: 240px; }
+.s-book__card--sun { --acc: var(--sun); }
+.s-book__card--green { --acc: #abf139; }
+.s-book__card--coral { --acc: #ff8a5c; }
+.s-book__num,
+.s-book__tag,
+.s-book__length,
+.s-book__price {
+  font-family: var(--font--ui, monospace);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.s-book__num {
+  position: absolute;
+  right: 20px;
+  top: 22px;
+}
+.s-book__name {
+  margin: 28px 0 6px;
+  font-family: var(--font--heading-serif);
+  font-size: clamp(36px, 3.2vw, 52px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.s-book__length {
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.s-book__items {
+  flex: 1;
+  margin: 0 0 22px;
+  padding: 16px 0 0;
+  border-top: 1.5px solid var(--ink);
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.s-book__items li {
+  position: relative;
+  padding: 0 0 10px 22px;
+}
+.s-book__items li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  font-size: 12px;
+  top: 0.2em;
+}
+.s-book__price {
+  margin: 0 0 12px;
+  opacity: 0.75;
+}
+.s-book__btn {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 18px 15px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--acc);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s;
+}
+.s-book__btn span {
+  transition: transform 0.25s;
+}
+.s-book__btn:hover span {
+  transform: translateX(4px);
+}
+.s-book__card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+@media (hover: hover) {
+  .s-book__card:hover {
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+}
+@media (max-width: 1100px) {
+  .s-book__inner { grid-template-columns: 1fr; }
+  .s-book__head { position: static; }
+}
+@media (max-width: 760px) {
+  .s-book__cards { grid-template-columns: 1fr; gap: 20px; }
+  .s-book__cards::before { display: none; }
+  .s-book__card { margin: 0; }
+  .s-book__card:nth-child(n) { margin-top: 0; }
+}
