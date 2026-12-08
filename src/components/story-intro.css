@@ -3,9 +3,7 @@
   --ink: #2a2119;
   position: relative;
   z-index: 3;
-  /* Overlap the end of the previous section by one screen: the bars rise over it. */
-  margin-top: -100vh;
-  margin-top: -100lvh;
+  /* No overlap: the bars rise inside this section, so they never cover the Vibe pictures. */
   height: 700vh;
   height: 700lvh;
   pointer-events: none;

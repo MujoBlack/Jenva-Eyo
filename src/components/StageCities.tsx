@@ -43,6 +43,7 @@ export default function StageCities() {
         let boxes: Box[] = [];
         let paused = true;
         let lastY = window.scrollY;
+        let dir = -1;
 
         const reset = (b: Box) => {
           const H = window.innerHeight;
@@ -75,8 +76,10 @@ export default function StageCities() {
           const diff = window.scrollY - lastY;
           lastY = window.scrollY;
           if (paused) return;
-          let t = -0.05 * diff;
-          t = t > 0 ? Math.max(t, 1) : Math.min(t, -1);
+          // Like 247: one scroll sets the direction and the boxes keep going that way
+          // (scroll down = they float up, scroll up = they sink) until you scroll the other way.
+          if (diff !== 0) dir = diff > 0 ? -1 : 1;
+          const t = dir * Math.max(1, Math.abs(0.05 * diff));
           const H = window.innerHeight;
           for (const b of boxes) {
             b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.rotation}deg)`;

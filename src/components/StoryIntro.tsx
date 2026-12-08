@@ -100,7 +100,7 @@ export default function StoryIntro() {
             // Split, then measure where each giant word must grow from.
             const st1 = SplitText.create([s1t1, s1t2], { type: "chars,words,lines", linesClass: "line", wordsClass: "word", charsClass: "char" });
             const st2 = SplitText.create(s2, { type: "chars,words,lines", linesClass: "line", wordsClass: "word", charsClass: "char" });
-            const st3 = SplitText.create(s3, { type: "lines", linesClass: "line" });
+            const st3 = SplitText.create(s3, { type: "lines", linesClass: "line", ignore: ".s-intro__pill" });
 
             const r = message1.getBoundingClientRect();
             const a = s1t1.getBoundingClientRect();
@@ -207,7 +207,7 @@ export default function StoryIntro() {
   );
 
   return (
-    <section className="s-intro" ref={root} aria-label="From the streets to stages. It started with freestyles on the streets of Uganda. From the Pearl of Africa, Jenva blends Afrobeats with the lyrical prowess of Hip-hop, sings in English, Swahili and Luganda, and always gives back.">
+    <section className="s-intro" ref={root} aria-label="From the streets to stages. It started with freestyles on the streets of Uganda. Jenva is pushing boundaries, blending genres and breaking stereotypes in the music world, and he always gives back.">
       <div className="s-intro__inner">
         <div className="s-intro__message s-intro__message--1" aria-hidden="true">
           <div className="s-intro__text s-intro__text--big js-s1-t1">From the streets</div>
@@ -218,9 +218,9 @@ export default function StoryIntro() {
         </div>
         <div className="s-intro__message s-intro__message--2" aria-hidden="true">
           <p className="s-intro__para js-s3">
-            From the Pearl of Africa, Jenva blends <span className="s-intro__pill s-intro__pill--green">Afrobeats</span>{" "}
-            with the lyrical prowess of <span className="s-intro__pill s-intro__pill--purple">Hip-hop</span>, sings in{" "}
-            <span className="s-intro__pill s-intro__pill--coral">English, Swahili &amp; Luganda</span>, and always{" "}
+            Jenva is <span className="s-intro__pill s-intro__pill--green">pushing boundaries</span>,{" "}
+            <span className="s-intro__pill s-intro__pill--purple">blending genres</span> and{" "}
+            <span className="s-intro__pill s-intro__pill--coral">breaking stereotypes</span> in the music world, and he always{" "}
             <span className="s-intro__pill s-intro__pill--cream js-pill-next">gives back</span>.
           </p>
         </div>
