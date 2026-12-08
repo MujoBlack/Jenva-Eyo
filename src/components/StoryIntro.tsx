@@ -18,9 +18,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
  * - the first message leaves upwards and the second one rises in, then drifts away;
  * - seven thin vertical lines on a canvas close in on the centre, where the
  *   "Our story" centre line carries on.
+ * The section overlaps the end of the previous one by one screen, and its colour
+ * comes up over it in six bars, in random order (247 does this with its hero).
  */
 
 const TOTAL_LINES = 7;
+const BARS = 6;
 
 export default function StoryIntro() {
   const root = useRef<HTMLElement>(null);
@@ -37,6 +40,7 @@ export default function StoryIntro() {
       const s3t1 = q<HTMLElement>(".js-s3-t1");
       const s3t2 = q<HTMLElement>(".js-s3-t2");
       const canvas = q<HTMLCanvasElement>(".s-intro__canvas");
+      const inner = q<HTMLElement>(".s-intro__inner");
       const ctx = canvas.getContext("2d")!;
       const mm = gsap.matchMedia();
 
@@ -86,6 +90,7 @@ export default function StoryIntro() {
 
         const build = () => {
           scene?.revert();
+          inner.style.removeProperty("clip-path");
           sizeCanvas();
           scene = gsap.context(() => {
             // Split, then measure where each giant word must grow from.
@@ -112,19 +117,38 @@ export default function StoryIntro() {
             }
 
             const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 0%", end: "bottom 0%", scrub: 0.25 } });
-            tl.fromTo(message1, { y: H }, { y: 0, duration: 0.85, ease: "expo.out" }, 0.5);
-            tl.to(message1.querySelectorAll(".word"), { scale: 1, duration: 0.1, ease: "expo.inOut", stagger: { each: 0.05 } }, 1.5);
-            tl.to(lines, { width: lines.small, duration: 1, ease: "expo.inOut" }, 1);
+            tl.fromTo(message1, { y: H }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);
+            tl.to(message1.querySelectorAll(".word"), { scale: 1, duration: 0.1, ease: "expo.inOut", stagger: { each: 0.05 } }, 0.9);
+            tl.to(lines, { width: lines.small, duration: 1, ease: "expo.inOut" }, 0.4);
             if (W > 987) {
-              tl.from(st2.lines, { opacity: 0, x: offset, duration: 0.4, ease: "expo.out", stagger: 0.02 }, 2.175);
-              tl.to(s1t2, { x: -offset, duration: 0.4, ease: "expo.inOut" }, 2);
+              tl.from(st2.lines, { opacity: 0, x: offset, duration: 0.4, ease: "expo.out", stagger: 0.02 }, 1.575);
+              tl.to(s1t2, { x: -offset, duration: 0.4, ease: "expo.inOut" }, 1.4);
             } else {
-              tl.fromTo(st2.lines, { opacity: 0, y: "100%" }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.05 }, 2.1);
+              tl.fromTo(st2.lines, { opacity: 0, y: "100%" }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", stagger: 0.05 }, 1.5);
             }
-            tl.to(message1, { y: -H, duration: 0.65, ease: "expo.in" }, 2.5);
-            tl.fromTo([s3t1, s3t2], { y: H }, { y: 0, duration: 0.85, ease: "expo.out", stagger: { each: 0.05 } }, 3);
-            tl.to(message2, { y: "-300%", duration: 2, ease: "power3.in" }, 3);
-            tl.to(lines, { width: 0.75 * lines.small, duration: 2, ease: "power4.in" }, 3);
+            tl.to(message1, { y: -H, duration: 0.65, ease: "expo.in" }, 1.9);
+            tl.fromTo([s3t1, s3t2], { y: H }, { y: 0, duration: 0.85, ease: "expo.out", stagger: { each: 0.05 } }, 2.4);
+            tl.to(message2, { y: "-300%", duration: 2, ease: "power3.in" }, 2.4);
+            tl.to(lines, { width: 0.75 * lines.small, duration: 2, ease: "power4.in" }, 2.4);
+
+            // Entrance: six bars of colour rise from the bottom over the previous section.
+            const barW = W / BARS;
+            const bars = Array.from({ length: BARS }, (_, i) => ({ x: i * barW, h: 0 }));
+            const drawBars = () => {
+              let path = "";
+              for (const { x, h } of bars) path += `M ${x} ${H} h ${barW} v ${-h} h ${-barW} Z `;
+              inner.style.clipPath = `path('${path || "M0 0Z"}')`;
+            };
+            gsap
+              .timeline({
+                scrollTrigger: { trigger: el, start: "top bottom", end: "top top", scrub: 0.25 },
+                onUpdate: drawBars,
+                onComplete: () => void (inner.style.clipPath = "none"),
+                onReverseComplete: drawBars,
+              })
+              .to(bars, { h: H, duration: 0.5, ease: "power3.inOut", stagger: { each: 0.1, from: "random" } });
+            drawBars();
+            if (ScrollTrigger.positionInViewport(el, "top") <= 0) inner.style.clipPath = "none";
 
             // Only draw while the section is on screen.
             ScrollTrigger.create({
