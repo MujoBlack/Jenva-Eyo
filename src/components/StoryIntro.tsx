@@ -194,13 +194,13 @@ export default function StoryIntro() {
   );
 
   return (
-    <section className="s-intro" ref={root} aria-label="Talent is everywhere. But a chance to shine is not. Tugende. Let’s go.">
+    <section className="s-intro" ref={root} aria-label="Every child has a gift. But a chance to shine isn’t promised. Tugende. Let’s go.">
       <div className="s-intro__inner">
         <div className="s-intro__message s-intro__message--1" aria-hidden="true">
-          <div className="s-intro__text s-intro__text--big js-s1-t1">Talent is</div>
-          <div className="s-intro__text s-intro__text--big js-s1-t2">everywhere.</div>
+          <div className="s-intro__text s-intro__text--big js-s1-t1">Every child has</div>
+          <div className="s-intro__text s-intro__text--big js-s1-t2">a gift.</div>
           <div className="s-intro__text s-intro__text--small js-s2">
-            But a chance to shine isn’t. Some children only need a stage, and someone who believes in them...
+            But a chance to shine isn’t promised...
           </div>
         </div>
         <div className="s-intro__message s-intro__message--2" aria-hidden="true">
