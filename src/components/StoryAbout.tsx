@@ -19,10 +19,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
  */
 
 const MEDIA = [
-  { name: "story-montage", parallax: 0 },
-  { name: "story-1", parallax: 0.4 },
-  { name: "story-2", parallax: 0.5 },
-  { name: "story-3", parallax: 0.6 },
+  // The Tugende film loops in the big mask; the small ones are stills from it,
+  // so only the film moves and nothing competes with it.
+  { name: "story-montage", parallax: 0, still: false },
+  { name: "story-1", parallax: 0.4, still: true },
+  { name: "story-2", parallax: 0.5, still: true },
+  { name: "story-3", parallax: 0.6, still: true },
 ];
 
 // TODO: swap for the Tugende donation page once there is one.
@@ -34,7 +36,7 @@ const CORNER = 2;
 type Slice = { y: number; width: number };
 
 /** One masked video: keeps its slice widths and draws them as a clip path. */
-function sliceReveal(el: HTMLElement, video: HTMLVideoElement) {
+function sliceReveal(el: HTMLElement, media: HTMLVideoElement | HTMLImageElement) {
   let w = 0;
   let h = 0;
   let size = 0;
@@ -80,9 +82,14 @@ function sliceReveal(el: HTMLElement, video: HTMLVideoElement) {
 
   return {
     show() {
-      video.play().catch(() => {});
-      if (video.readyState >= 3) tl?.play();
-      else video.addEventListener("canplaythrough", () => tl?.play(), { once: true });
+      if (media instanceof HTMLImageElement) {
+        if (media.complete) tl?.play();
+        else media.addEventListener("load", () => tl?.play(), { once: true });
+      } else {
+        media.play().catch(() => {});
+        if (media.readyState >= 3) tl?.play();
+        else media.addEventListener("canplaythrough", () => tl?.play(), { once: true });
+      }
       // Slow connections: don't keep the frame empty forever.
       gsap.delayedCall(2.5, () => tl?.play());
     },
@@ -114,7 +121,8 @@ export default function StoryAbout() {
       const title = el.querySelector<HTMLElement>(".s-about__title")!;
       const medias = el.querySelector<HTMLElement>(".s-about__medias")!;
       const items = gsap.utils.toArray<HTMLElement>(".s-about__video", el);
-      const videos = items.map((m) => m.querySelector("video")!);
+      const medias_ = items.map((m) => m.querySelector<HTMLVideoElement | HTMLImageElement>("video, img")!);
+      const videos = medias_.filter((m): m is HTMLVideoElement => m instanceof HTMLVideoElement);
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
@@ -127,7 +135,7 @@ export default function StoryAbout() {
         let split: SplitText | null = null;
 
         // Masks, reveal and play/pause.
-        const reveals = items.map((m, i) => sliceReveal(m, videos[i]));
+        const reveals = items.map((m, i) => sliceReveal(m, medias_[i]));
         const ro = new ResizeObserver(() => reveals.forEach((r) => r.resize()));
         items.forEach((m) => ro.observe(m));
 
@@ -169,7 +177,7 @@ export default function StoryAbout() {
         });
         // The big video moves inside its frame instead.
         gsap.fromTo(
-          videos[0],
+          medias_[0],
           { yPercent: 5, scale: 1.1 },
           {
             yPercent: -5,
@@ -229,8 +237,12 @@ export default function StoryAbout() {
         </header>
 
         <div className="s-about__medias">
-          {MEDIA.map(({ name }, i) => (
+          {MEDIA.map(({ name, still }, i) => (
             <div key={name} className={`s-about__video s-about__video--${i + 1}`}>
+              {still ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={`/media/${name}.jpg`} alt="" loading="lazy" decoding="async" width={480} height={480} aria-hidden="true" />
+              ) : (
               <video
                 src={`/media/${name}.mp4`}
                 poster={`/media/${name}-poster.jpg`}
@@ -240,6 +252,7 @@ export default function StoryAbout() {
                 preload="none"
                 aria-hidden="true"
               />
+              )}
             </div>
           ))}
         </div>
