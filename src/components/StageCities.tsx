@@ -128,7 +128,7 @@ export default function StageCities() {
       <div className="s-stage__inner">
         <div className="s-stage__content">
           <h2 className="s-stage__suptitle">On stage</h2>
-          <p className="s-stage__title">13 cities and counting</p>
+          <p className="s-stage__title">20 cities and counting</p>
           <p className="s-stage__text">
             From Kampala to Bern, Jenva’s sound has travelled to clubs, festivals and open-air stages across Africa
             and Europe. Next up: Afro Summer Jam 2027, Afro-Pfingsten and Ghana Festival.
@@ -137,7 +137,7 @@ export default function StageCities() {
         </div>
         <div className="s-stage__boxes" aria-hidden="true">
           <div className="s-stage__box s-stage__box--title">
-            <span>13 Cities</span>
+            <span>20 Cities</span>
           </div>
           {[...CITIES, ...STAGES].map((name) => (
             <div key={name} className="s-stage__box">
