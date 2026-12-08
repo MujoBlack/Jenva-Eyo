@@ -10,7 +10,8 @@ import "./story-about.css";
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 /**
- * "Our story": a recreation of the About block on 247artists.com.
+ * "Tugende: More than music": a recreation of the About block on 247artists.com,
+ * with the Tugende text in a donation card under the closing line.
  * - The title's words rise out of their lines while the header drifts up (scrubbed).
  * - Four videos open with a "pixel slice" mask: 15 horizontal strips grow from the
  *   centre, the middle strip first, one video every 200 ms.
@@ -23,6 +24,9 @@ const MEDIA = [
   { name: "story-2", parallax: 0.5 },
   { name: "story-3", parallax: 0.6 },
 ];
+
+// TODO: swap for the Tugende donation page once there is one.
+const SUPPORT_HREF = "mailto:bookingsslfiq@gmail.com?subject=Supporting%20Tugende";
 
 const SLICES = 15;
 const CORNER = 2;
@@ -220,8 +224,8 @@ export default function StoryAbout() {
     <section id="story" ref={root} className="section story s-about">
       <div className="s-about__container">
         <header className="s-about__header">
-          <h2 className="s-about__suptitle">Our story</h2>
-          <p className="s-about__title">We thought we were making a music.</p>
+          <h2 className="s-about__suptitle">Tugende</h2>
+          <p className="s-about__title">More than music.</p>
         </header>
 
         <div className="s-about__medias">
@@ -240,13 +244,30 @@ export default function StoryAbout() {
           ))}
         </div>
 
-        <p className="s-about__text">
-          Turns out we were creating a world full of{" "}
-          <span className="s-about__label s-about__label--rhythm">Rhythm</span>,{" "}
-          <span className="s-about__label s-about__label--soul">Soul</span>, and{" "}
-          <span className="s-about__label s-about__label--stories">Stories</span>. We lived it, felt it,
-          recorded it, &amp; shared it with you.
-        </p>
+        <p className="s-about__text">Behind every child is a dream worth believing in.</p>
+
+        <div className="s-about__card">
+          <div className="s-about__card-cols">
+            <p>
+              Tugende was created to give young talent a chance to shine. Through Kibuli Kids, the project
+              celebrates the children’s abilities while drawing attention to their dreams and the challenges they
+              face.
+            </p>
+            <p>
+              But talent alone is not enough — children also need support, care, and opportunities to build a
+              better future. Every contribution, big or small, can help provide the resources they need and remind
+              them that they are not forgotten.
+            </p>
+          </div>
+          <div className="s-about__card-foot">
+            <p className="s-about__card-ask">
+              Be part of making those dreams possible. <strong>Your support can change a life.</strong>
+            </p>
+            <a className="s-about__card-btn" href={SUPPORT_HREF}>
+              Support Tugende <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

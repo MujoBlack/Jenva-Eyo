@@ -177,3 +177,72 @@
   .s-about__video--4 { --width: 30%; right: 30%; }
   .s-about__text { font-size: 36px; }
 }
+
+/* Tugende donation card: sits across the centre line under the closing line. */
+.s-about__text { text-indent: 0; text-align: center; }
+.s-about__card {
+  position: relative;
+  margin: 80px auto 0;
+  max-width: 1000px;
+  box-sizing: border-box;
+  padding: 48px 56px;
+  border-radius: 28px;
+  background: #ffda3d;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.s-about__card-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 64px;
+  row-gap: 20px;
+}
+.s-about__card-cols p {
+  margin: 0;
+  font-family: var(--font--heading-sans);
+  font-size: 19px;
+  line-height: 1.5;
+}
+.s-about__card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1.5px dashed var(--ink);
+}
+.s-about__card-ask {
+  flex: 1 1 360px;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font--heading-serif);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.s-about__card-ask strong { font-weight: inherit; }
+.s-about__card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #ffda3d;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+.s-about__card-btn:hover { transform: translateY(-2px); }
+.s-about__card-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 767px) {
+  .s-about__card { margin-top: 48px; padding: 32px 24px; border-radius: 20px; }
+  .s-about__card-cols { grid-template-columns: minmax(0, 1fr); }
+  .s-about__card-ask { font-size: 24px; }
+}
