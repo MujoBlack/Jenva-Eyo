@@ -103,6 +103,9 @@
 
 /* Viewport and row. The row's top padding leaves room for dates and the "Now" sticker. */
 .lv-vp {
+  /* Soft fade at the right edge: there is more to the side. */
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 120px), transparent);
+  mask: linear-gradient(90deg, #000 calc(100% - 120px), transparent);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -335,11 +338,37 @@
 .lv-item:hover .lv-tk,
 .lv-item:hover .lv-pc { transform: translateY(-8px); }
 
-/* Progress bar. */
+/* Progress bar and the "more" hint. */
+.lv-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-inline: var(--pad);
+}
+.lv-more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sun);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font: 600 14px var(--font--heading-sans);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: opacity 0.3s, transform 0.25s;
+}
+.lv-more span { display: inline-block; animation: lv-nudge 1.4s ease-in-out infinite; }
+@keyframes lv-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+.lv-more.is-done { opacity: 0; pointer-events: none; }
 .lv-prog {
   position: relative;
+  flex: 1;
   height: 4px;
-  margin-inline: var(--pad);
   border-radius: 9px;
   background: rgba(42, 33, 25, 0.15);
 }
@@ -366,9 +395,10 @@
   .lv-arrows { display: none; }
   .lv-bar { justify-content: flex-start; }
   .lv-tk, .lv-pc { width: 78vw; max-width: 300px; }
+  .lv-vp { -webkit-mask: none; mask: none; }
   .lv-tk-name, .lv-pc-name { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lv-item.is-up .lv-dot { animation: none; }
+  .lv-item.is-up .lv-dot, .lv-more span { animation: none; }
   .lv-knob, .lv-tk, .lv-pc, .lv-arrow, .lv-watch { transition: none; }
 }

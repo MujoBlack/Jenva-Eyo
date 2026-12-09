@@ -108,3 +108,23 @@ button.tab-btn {
   .js-stickers .sticker.is-in { animation: none; }
   .sticker.sticker, .sticker.sticker:hover { transition: none; }
 }
+
+/* Typography pass (2026-12-09): balanced headings, no lone last words in
+   paragraphs, real kerning and ligatures, smoother rendering. */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+}
+h1, h2, h3, h4,
+.heading-large, .text-h2, .s-about__title, .s-rel__title, .s-net__title, .s-book__title, .s-cta__title, .lv-tk-name, .lv-pc-name {
+  text-wrap: balance;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+p, .label, .s-about__text {
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+.lv-mono, .lv-lbl { font-variant-numeric: tabular-nums; }

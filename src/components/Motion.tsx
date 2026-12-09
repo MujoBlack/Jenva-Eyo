@@ -39,11 +39,12 @@ function preloaderAndHero() {
 function navigation() {
   // Nav pills fill like progress bars while their section scrolls by.
   const fills: [string, string, number][] = [
-    ["base", "section.base", 0.5], // i-6c02fc89
-    ["makes", "section.makes", 0.8], // i-6a306ccb
-    ["skills", "section.skills", 0.5], // i-2df63148
-    ["story", "section.story", 0.5], // i-0e72ea1d
-    ["signal", "#signal", 0.5], // i-2af58be2
+    ["base", "section.base", 0.5],
+    ["story", "#story", 0.5],
+    ["skills", "section.skills", 0.5],
+    ["makes", "#makes", 0.8],
+    ["network", "#network", 0.5],
+    ["book", "#book", 0.5],
   ];
   for (const [key, trigger, scrub] of fills) {
     gsap.fromTo(

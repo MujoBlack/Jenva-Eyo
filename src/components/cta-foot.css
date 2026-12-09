@@ -5,7 +5,7 @@
   --cream: #ebe8db;
   --sun: #ffda3d;
   position: relative;
-  height: 300lvh;
+  height: 230lvh;
   clip-path: inset(0);
   background: var(--ink);
 }

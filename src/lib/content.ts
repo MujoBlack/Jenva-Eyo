@@ -14,11 +14,12 @@ const m = (name: string, w: number, h: number): Img => ({
 });
 
 export const NAV = [
-  { label: "VIBE", href: "#base", key: "base" },
-  { label: "TRACKS", href: "#makes", key: "makes" },
-  { label: "lives", href: "#skills", key: "skills" },
-  { label: "Story", href: LINKS.story, key: "story" },
-  { label: "HILi8", href: "#signal", key: "signal" },
+  { label: "Vibe", href: "#base", key: "base" },
+  { label: "Tugende", href: "#story", key: "story" },
+  { label: "Live", href: "#skills", key: "skills" },
+  { label: "Music", href: "#makes", key: "makes" },
+  { label: "24/7", href: "#network", key: "network" },
+  { label: "Book", href: "#book", key: "book" },
 ] as const;
 
 export const VIBE_PHRASES = [

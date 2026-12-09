@@ -5,8 +5,8 @@
   --fz: 30px;
   position: relative;
   z-index: 2;
-  height: 200vh;
-  height: 200lvh;
+  height: 150vh;
+  height: 150lvh;
   background: var(--green);
   color: var(--ink);
   clip-path: inset(0);
@@ -39,8 +39,8 @@
   left: 50%;
   z-index: 1;
   width: 1px;
-  height: 200vh;
-  height: 200lvh;
+  height: 150vh;
+  height: 150lvh;
   background: var(--ink);
 }
 .s-stage__content::before { display: none; }
@@ -195,7 +195,7 @@
   .s-stage__title { font-size: 72px; }
 }
 @media (max-width: 576px) {
-  .s-stage { height: 150vh; height: 150lvh; }
+  .s-stage { height: 120vh; height: 120lvh; }
   .s-stage__title { font-size: 54px; }
   .s-stage__text { margin-top: 1em; }
   .s-stage__glow {

@@ -71,6 +71,12 @@ export default function LiveShows() {
         if (!es.some((e) => e.isIntersecting)) return;
         el.classList.add("is-in");
         io.disconnect();
+        // A small sideways nudge tells people the strip moves.
+        const vp = strip.current;
+        if (vp && vp.scrollLeft < 4) {
+          window.setTimeout(() => vp.scrollTo({ left: 140, behavior: "smooth" }), 1500);
+          window.setTimeout(() => vp.scrollLeft < 160 && vp.scrollTo({ left: 0, behavior: "smooth" }), 2300);
+        }
       },
       { threshold: 0.2 },
     );
@@ -132,8 +138,10 @@ export default function LiveShows() {
   const step = (dir: 1 | -1) => {
     const el = strip.current;
     if (!el) return;
+    // A page at a time: as many whole cards as fit on screen.
     const card = el.querySelector<HTMLElement>(".lv-item");
-    el.scrollBy({ left: dir * (card ? card.offsetWidth + 22 : el.clientWidth * 0.8), behavior: "smooth" });
+    const w = card ? card.offsetWidth + 22 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * Math.max(w, Math.floor((el.clientWidth * 0.9) / w) * w), behavior: "smooth" });
   };
   const jump = (past: boolean) => {
     const el = strip.current;
@@ -190,8 +198,13 @@ export default function LiveShows() {
         </div>
       </div>
 
-      <div className="lv-prog" aria-hidden="true">
-        <i style={{ width: `${12 + progress * 88}%` }} />
+      <div className="lv-foot">
+        <div className="lv-prog" aria-hidden="true">
+          <i style={{ width: `${12 + progress * 88}%` }} />
+        </div>
+        <button type="button" className={`lv-more${progress >= 0.99 ? " is-done" : ""}`} onClick={() => step(1)} tabIndex={-1} aria-hidden="true">
+          {onPast ? "More past shows" : "Drag for past shows"} <span>→</span>
+        </button>
       </div>
     </div>
   );

@@ -4,8 +4,8 @@
   position: relative;
   z-index: 3;
   /* No overlap: the bars rise inside this section, so they never cover the Vibe pictures. */
-  height: 700vh;
-  height: 700lvh;
+  height: 430vh;
+  height: 430lvh;
   pointer-events: none;
   color: var(--ink);
   /* Clips the fixed layer below to this section: it is revealed like a curtain. */
@@ -136,8 +136,8 @@
 }
 @media (max-width: 576px) {
   .s-intro {
-    height: 500vh;
-    height: 500lvh;
+    height: 340vh;
+    height: 340lvh;
   }
 }
 
