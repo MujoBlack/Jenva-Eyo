@@ -52,23 +52,18 @@
   padding: 0.025em 0 0 calc(var(--content-size) * 0.085);
   border-bottom: 1px solid var(--ink);
   font-family: var(--font--heading-serif);
-  font-size: calc(var(--content-size) * 0.3846);
+  font-size: calc(var(--content-size) * 0.27);
   font-weight: 400;
   line-height: 0.85;
   letter-spacing: -0.04em;
 }
-.s-net__suptitle {
-  align-self: flex-start;
-  margin: 0 0 0.6em;
-  padding: 0.35em 0.9em 0.4em;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  font-family: var(--font--heading-sans);
-  font-size: 0.13em;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: uppercase;
+.s-net__suptitle.sticker {
+  position: absolute;
+  top: -0.9em;
+  left: 1em;
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
 }
 .s-net__text {
   margin: 0;

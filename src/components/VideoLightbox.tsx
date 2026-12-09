@@ -50,8 +50,8 @@ export default function VideoLightbox() {
           allowFullScreen
         />
       </div>
-      <button ref={close} type="button" className="vlb__close" onClick={() => setVideo(null)} aria-label="Close video">
-        Close ✕
+      <button ref={close} type="button" className="vlb__close sticker is-in" onClick={() => setVideo(null)} aria-label="Close video">
+        Close ×
       </button>
     </div>
   );

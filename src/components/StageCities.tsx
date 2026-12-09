@@ -16,13 +16,17 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * drift up on their own, speed up with the scroll, and turn back when you scroll up.
  */
 
-const CITIES = [
-  "Kampala", "Nairobi", "Dar es Salaam", "Addis Ababa", "Paris", "Milan", "Munich",
-  "Geneva", "Zurich", "Berlin", "Lausanne", "Basel", "Bern",
+// Front: the place. Back (shown when you point at a box): where it is.
+const CITIES: [string, string][] = [
+  ["Kampala", "Uganda · home"], ["Nairobi", "Kenya"], ["Dar es Salaam", "Tanzania"], ["Addis Ababa", "Ethiopia"],
+  ["Paris", "France"], ["Milan", "Italy"], ["Munich", "Germany"], ["Geneva", "Switzerland"], ["Zurich", "Switzerland"],
+  ["Berlin", "Germany"], ["Lausanne", "Switzerland"], ["Basel", "Switzerland"], ["Bern", "Switzerland"],
 ];
-const STAGES = ["Club Kanzlei, Zurich", "Afro Summer Jam 2026", "Afro Summer Jam 2027", "Afro-Pfingsten", "Ghana Festival"];
+const STAGES: [string, string][] = [
+  ["Club Kanzlei", "Zurich · full set"], ["Afro Summer Jam", "2026 · 2027"], ["Afro-Pfingsten", "Coming up"], ["Ghana Festival", "Coming up"],
+];
 
-type Box = { el: HTMLElement; x: number; y: number | null; radius: number; rotation: number; vr: number; vy: number; nvy: number; svy: number };
+type Box = { el: HTMLElement; x: number; y: number | null; radius: number; rotation: number; vr: number; vy: number; nvy: number; svy: number; hold: boolean; shown: number; w: number; h: number };
 
 export default function StageCities() {
   const root = useRef<HTMLElement>(null);
@@ -68,7 +72,8 @@ export default function StageCities() {
             .filter((b) => b.offsetWidth > 0)
             .map((b) => {
               b.style.setProperty("--radius", `${radius}px`);
-              return reset({ el: b, x: 0, y: null, radius, rotation: 0, vr: 0, vy: 0.1, nvy: 0.1, svy: 0.1 });
+              const box: Box = { el: b, x: 0, y: null, radius, rotation: 0, vr: 0, vy: 0.1, nvy: 0.1, svy: 0.1, hold: false, shown: 0, w: b.offsetWidth, h: b.offsetHeight };
+              return reset(box);
             });
         };
 
@@ -86,6 +91,26 @@ export default function StageCities() {
           lead.style.height = `${len}px`;
         };
 
+        // Point at a box: it stops, straightens and flips to show where it is.
+        const onEnter = (e: Event) => {
+          const b = boxes.find((x) => x.el === e.currentTarget);
+          if (b) { b.hold = true; b.el.classList.add("is-flipped"); }
+        };
+        const onLeave = (e: Event) => {
+          const b = boxes.find((x) => x.el === e.currentTarget);
+          if (b) { b.hold = false; b.el.classList.remove("is-flipped"); }
+        };
+        els.forEach((b) => { b.addEventListener("pointerenter", onEnter); b.addEventListener("pointerleave", onLeave); });
+        // The cursor pushes nearby boxes gently out of its way.
+        let mx = -9999, my = -9999;
+        const onMove = (e: PointerEvent) => { if (e.pointerType === "mouse") { mx = e.clientX; my = e.clientY; } };
+        const onOut = () => { mx = my = -9999; };
+        window.addEventListener("pointermove", onMove, { passive: true });
+        document.addEventListener("pointerleave", onOut);
+        // A light runs down the line below the text like a playhead, faster while you scroll.
+        const head = el.querySelector<HTMLElement>(".s-stage__head")!;
+        let ph = 0, boost = 0;
+
         const tick = () => {
           const diff = window.scrollY - lastY;
           lastY = window.scrollY;
@@ -96,14 +121,25 @@ export default function StageCities() {
           if (diff !== 0) dir = diff > 0 ? -1 : 1;
           const t = dir * Math.max(1, Math.abs(0.05 * diff));
           const H = window.innerHeight;
+          const R = 190;
           for (const b of boxes) {
-            b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.rotation}deg)`;
-            b.nvy = b.vy * t * 5;
-            b.svy += 0.5 * (b.nvy - b.svy);
-            b.y! += b.svy;
-            b.rotation += b.vr * t * 2;
-            if ((b.nvy < 0 && b.y! < -2.1 * b.radius) || (b.nvy > 0 && b.y! > H + 2.1 * b.radius)) reset(b);
+            if (!b.hold) {
+              b.nvy = b.vy * t * 5;
+              b.svy += 0.5 * (b.nvy - b.svy);
+              b.y! += b.svy;
+              b.rotation += b.vr * t * 2;
+              const cx = b.x - b.radius * 0.5 + b.w / 2;
+              const cy = b.y! - b.radius + b.h / 2;
+              const dx = cx - mx, dy = cy - my, d = Math.hypot(dx, dy);
+              if (d < R && d > 0) { b.x += (dx / d) * (R - d) * 0.06; b.y! += (dy / d) * (R - d) * 0.06; }
+              if ((b.nvy < 0 && b.y! < -2.1 * b.radius) || (b.nvy > 0 && b.y! > H + 2.1 * b.radius)) reset(b);
+            }
+            b.shown += ((b.hold ? 0 : b.rotation) - b.shown) * (b.hold ? 0.2 : 1);
+            b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.shown}deg)`;
           }
+          boost = boost * 0.94 + Math.min(8, Math.abs(diff) * 0.05);
+          ph = (ph + 0.004 * (1 + boost * 0.5)) % 1;
+          head.style.setProperty("--ph", String(ph));
         };
 
         setSizes();
@@ -131,6 +167,9 @@ export default function StageCities() {
         return () => {
           gsap.ticker.remove(tick);
           window.removeEventListener("resize", onResize);
+          window.removeEventListener("pointermove", onMove);
+          document.removeEventListener("pointerleave", onOut);
+          els.forEach((b) => { b.removeEventListener("pointerenter", onEnter); b.removeEventListener("pointerleave", onLeave); b.classList.remove("is-flipped"); });
           els.forEach((b) => b.style.removeProperty("transform"));
         };
       });
@@ -150,14 +189,24 @@ export default function StageCities() {
             and Europe. Next up: Afro Summer Jam 2027, Afro-Pfingsten and Ghana Festival.
           </p>
           <div className="s-stage__glow" aria-hidden="true" />
+          <div className="s-stage__head" aria-hidden="true">
+            <i />
+            <span>Next: Live Shows ↓</span>
+          </div>
         </div>
         <div className="s-stage__boxes" aria-hidden="true">
           <div className="s-stage__box s-stage__box--title">
-            <span>20 Cities</span>
+            <div className="s-stage__flip">
+              <span className="s-stage__face">20 Cities</span>
+              <span className="s-stage__face s-stage__face--back">and counting</span>
+            </div>
           </div>
-          {[...CITIES, ...STAGES].map((name) => (
+          {[...CITIES, ...STAGES].map(([name, where]) => (
             <div key={name} className="s-stage__box">
-              <span>{name}</span>
+              <div className="s-stage__flip">
+                <span className="s-stage__face">{name}</span>
+                <span className="s-stage__face s-stage__face--back">{where}</span>
+              </div>
             </div>
           ))}
         </div>

@@ -22,7 +22,7 @@ gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
 const TILES = [
   { name: "Collaborate", role: "With other artists", img: "network/sofa.jpg" },
   { name: "Perform", role: "Afro Summer Jam", img: "network/stage.jpg" },
-  { name: "Create", role: "Nile Flow House", img: "network/studio.jpg" },
+  { name: "Style", role: "Afrique, on and off stage", img: "network/afrique.jpg" },
   { name: "On air", role: "Jam On Radio", img: "network/radio.jpg" },
 ];
 const SECONDS = Array.from({ length: 24 }, (_, i) => String((i % 12) * 5).padStart(2, "0"));
@@ -400,12 +400,12 @@ export default function Network() {
       <div className="s-net__inner">
         <div className="s-net__content">
           <h2 className="s-net__title">
-            <small className="s-net__suptitle">Network</small>
-            24/7
+            <span className="s-net__suptitle sticker sticker--coral">Jenva 24/7</span>
+            Always on.
           </h2>
           <p className="s-net__text">
-            Studio sessions, big stages, radio and collabs. Somewhere in Jenva&rsquo;s world the music is always on, and
-            the people around it make it happen.
+            Stage lights, radio mics, late-night collabs and the Afrique fit. Jenva&rsquo;s world never switches off,
+            and it moves with everyone in it.
           </p>
         </div>
 
@@ -425,7 +425,7 @@ export default function Network() {
         <div className="s-net__ruler" />
 
         <a className="s-net__cta btn-pixel" href={CHANNELS.instagram} target="_blank" rel="noopener">
-          <span>Join the movement now</span>
+          <span>Follow the journey</span>
         </a>
 
         <div className="s-net__background" aria-hidden="true">
