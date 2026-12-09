@@ -121,7 +121,7 @@ export default function StageCities() {
           if (diff !== 0) dir = diff > 0 ? -1 : 1;
           const t = dir * Math.max(1, Math.abs(0.05 * diff));
           const H = window.innerHeight;
-          const R = 190;
+          const R = 230;
           for (const b of boxes) {
             if (!b.hold) {
               b.nvy = b.vy * t * 5;
@@ -131,7 +131,10 @@ export default function StageCities() {
               const cx = b.x - b.radius * 0.5 + b.w / 2;
               const cy = b.y! - b.radius + b.h / 2;
               const dx = cx - mx, dy = cy - my, d = Math.hypot(dx, dy);
-              if (d < R && d > 0) { b.x += (dx / d) * (R - d) * 0.06; b.y! += (dy / d) * (R - d) * 0.06; }
+              // A soft nudge only at the edge of the cursor's reach: once a box is close
+              // enough to point at, it is left alone so it can be caught and flipped.
+              const inner = Math.max(b.w, b.h) * 0.55;
+              if (d < R && d > inner) { const k = (R - d) / (R - inner); b.x += (dx / d) * k * 0.9; b.y! += (dy / d) * k * 0.9; }
               if ((b.nvy < 0 && b.y! < -2.1 * b.radius) || (b.nvy > 0 && b.y! > H + 2.1 * b.radius)) reset(b);
             }
             b.shown += ((b.hold ? 0 : b.rotation) - b.shown) * (b.hold ? 0.2 : 1);
