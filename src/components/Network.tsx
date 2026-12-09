@@ -20,16 +20,27 @@ gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
  */
 
 const TILES = [
-  { name: "Collaborate", role: "With other artists", img: "network/sofa.jpg" },
-  { name: "Perform", role: "Afro Summer Jam", img: "network/stage.jpg" },
+  { name: "Collaborate", role: "With other artists", img: "network/collaborate.jpg" },
+  { name: "Perform", role: "Festival stages", img: "network/perform.jpg" },
   { name: "Style", role: "Afrique, on and off stage", img: "network/afrique.jpg" },
-  { name: "On air", role: "Jam On Radio", img: "network/radio.jpg" },
+  { name: "Live", role: "Mic in hand, every night", img: "network/live.jpg" },
 ];
 const SECONDS = Array.from({ length: 24 }, (_, i) => String((i % 12) * 5).padStart(2, "0"));
 
 const INK = "#2a2119";
-const FRONT = "#a67eff";
-const SIDE = "#ff8a5c";
+// Shockwave Coral fading to purple (Calvin's pick, 2026-12-09): faces start coral
+// with cream sides and shift to purple faces with coral sides as you scroll.
+// Midway one square "rings" ripple runs out from the card and nudges every
+// waiting box forward, lighting its face.
+const C0 = { front: [0xff, 0x8a, 0x5c], side: [0xeb, 0xe8, 0xdb] };
+const C1 = { front: [0xa6, 0x7e, 0xff], side: [0xff, 0x8a, 0x5c] };
+const GLOW = "#ffb08f";
+const PAL = { front: "#ff8a5c", side: "#ebe8db" };
+const lerpRgb = (a: number[], b: number[], t: number) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+const setPalette = (t: number) => {
+  PAL.front = lerpRgb(C0.front, C1.front, t);
+  PAL.side = lerpRgb(C0.side, C1.side, t);
+};
 
 type V = { x: number; y: number; relX: number; relY: number; destX: number; destY: number; fromX: number; fromY: number; isBehind?: boolean };
 type Grid = {
@@ -40,6 +51,8 @@ type Render = { width: number; height: number; dpi: number };
 
 class Tile {
   x: number; y: number; w: number; h: number; order: number; el: HTMLElement | null; z = 0;
+  /** Extra push from the rings ripple, and the tile's ring index around the card. */
+  bump = 0; ring = 0; dist = 0;
   frontVertices: V[] = []; backVertices: V[] = []; hasCover: boolean;
   cover: { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } | null = null;
   bounding!: DOMRect;
@@ -133,7 +146,8 @@ class Tile {
   }
 
   moved(t: V, k = 1) {
-    return { x: t.fromX + (t.destX - t.fromX) * this.z * k, y: t.fromY + (t.destY - t.fromY) * this.z * k };
+    const z = Math.min(1, this.z + this.bump);
+    return { x: t.fromX + (t.destX - t.fromX) * z * k, y: t.fromY + (t.destY - t.fromY) * z * k };
   }
 
   draw() {
@@ -147,7 +161,7 @@ class Tile {
     const { ctx, grid } = this.p;
     const fv = this.frontVertices;
     const k = this.hasCover ? 20 : 1;
-    ctx.fillStyle = FRONT;
+    ctx.fillStyle = this.bump > 0.004 ? GLOW : PAL.front;
     ctx.strokeStyle = INK;
     ctx.beginPath();
     fv.forEach((t, i) => {
@@ -183,7 +197,7 @@ class Tile {
     const { ctx } = this.p;
     const bv = this.backVertices;
     const fv = this.frontVertices;
-    ctx.fillStyle = SIDE;
+    ctx.fillStyle = PAL.side;
     ctx.strokeStyle = INK;
     ctx.beginPath();
     const h = bv.findIndex((t) => t.isBehind);
@@ -247,6 +261,7 @@ export default function Network() {
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const state = { grid: null as unknown as Grid, render: { width: 0, height: 0, dpi: 1 } as Render, ctx };
+        const fx = { colour: 0, wave: 0 };
         let tl: gsap.core.Timeline | null = null;
         let paused = true;
 
@@ -273,7 +288,12 @@ export default function Network() {
           for (let k = 0; k < f; k++) p = Math.min(p, Math.abs(t + k - a));
           let u = 999;
           for (let k = 0; k < w; k++) u = Math.min(u, Math.abs(e + k - gg));
-          g.tiles.push(new Tile(c, d, g.tileSize * f, g.tileSize * w, p + u, node, state));
+          const tile = new Tile(c, d, g.tileSize * f, g.tileSize * w, p + u, node, state);
+          const cx = c + (g.tileSize * f) / 2 - state.render.width / 2;
+          const cy = d + (g.tileSize * w) / 2 - state.render.height / 2;
+          tile.ring = Math.max(Math.abs(cx), Math.abs(cy)) / g.tileSize;
+          tile.dist = Math.hypot(cx, cy);
+          g.tiles.push(tile);
         };
         const hasEmpty = () => state.grid.cells.some((col) => col.some((v) => !v));
         const pick = (): { x: number; y: number } => {
@@ -326,17 +346,24 @@ export default function Network() {
           tl?.revert();
           tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 100%", end: "bottom 100%", scrub: 0.25 } });
           tl.fromTo(el, { "--progress": 0 }, { "--progress": 1, ease: "power1.out", duration: 3 }, 0);
+          // Shockwave: boxes leave ring by ring from the card, photo boxes first.
+          const n = state.grid.tiles.length;
+          const lead = state.grid.tileSize * 0.36;
+          const order = [...state.grid.tiles].sort((a, b) => a.dist - (a.el ? lead : 0) - (b.dist - (b.el ? lead : 0)));
           tl.fromTo(
-            state.grid.tiles,
+            order,
             { z: 0 },
             {
               z: 1,
               duration: 3,
               ease: CustomEase.create("netTiles", "M0,0,C0.5,0,0.581,0.047,0.625,0.073,0.72,0.13,0.9,0.23,1,1"),
-              stagger: { each: 0.1, from: "random" },
+              stagger: 0.1,
             },
             3,
           );
+          const span = 3 + 0.1 * (n - 1);
+          tl.fromTo(fx, { colour: 0 }, { colour: 1, ease: "none", duration: span }, 3);
+          tl.fromTo(fx, { wave: 0 }, { wave: 1, ease: "none", duration: Math.min(3, span * 0.3) }, 3 + span * 0.38);
         };
 
         const init = () => {
@@ -359,6 +386,13 @@ export default function Network() {
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           ctx.save();
           ctx.scale(render.dpi, render.dpi);
+          setPalette(fx.colour);
+          const maxRing = state.grid.tilesH / 2 + 1;
+          const front = fx.wave * (maxRing + 1.5);
+          for (const t of state.grid.tiles) {
+            const ph = (front - t.ring) / 1.5;
+            t.bump = fx.wave > 0 && fx.wave < 1 && ph > 0 && ph < 1 && !t.el ? Math.sin(ph * Math.PI) * 0.05 * (1 - t.z) : 0;
+          }
           [...state.grid.tiles].sort((a, b) => b.order - a.order).forEach((t) => t.draw());
           setTime();
           ctx.restore();
@@ -404,7 +438,7 @@ export default function Network() {
             Always on.
           </h2>
           <p className="s-net__text">
-            Stage lights, radio mics, late-night collabs and the Afrique fit. Jenva&rsquo;s world never switches off,
+            Stage lights, festival crowds, late-night collabs and the Afrique fit. Jenva&rsquo;s world never switches off,
             and it moves with everyone in it.
           </p>
         </div>

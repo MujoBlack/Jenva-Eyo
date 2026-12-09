@@ -17,9 +17,9 @@
   --feature-width: calc(4 * var(--col) + 3 * var(--gut));
   position: relative;
   z-index: 2;
-  padding: 80lvh 0 25lvh;
-  /* 247 runs 5 boxes in 500lvh; one more box adds about 60lvh. */
-  height: calc(500lvh + (var(--count, 5) - 5) * 60lvh);
+  padding: 60lvh 0 20lvh;
+  /* Shortened from 247's 500lvh for 5 boxes (Calvin: fewer scrolls). */
+  height: calc(340lvh + (var(--count, 5) - 5) * 40lvh);
   background: var(--sun);
   color: var(--ink);
   font-family: var(--font--heading-sans);
@@ -33,7 +33,7 @@
   .s-rel {
     --feature-depth: calc(1.6667 * var(--r));
     --feature-width: var(--grid-width);
-    height: calc(400lvh + (var(--count, 5) - 5) * 50lvh);
+    height: calc(300lvh + (var(--count, 5) - 5) * 36lvh);
   }
 }
 

@@ -4,7 +4,7 @@
   --cream: var(--_colors---bg--bg-1, #ebe8db);
   position: relative;
   z-index: 2;
-  padding: 292px 0;
+  padding: 200px 0;
   overflow: hidden;
   background-color: var(--cream);
   color: var(--ink);
@@ -63,10 +63,16 @@
 
 .s-about__medias {
   position: relative;
-  margin: 0 auto 316px;
-  width: min(58.333%, 1080px);
+  margin: 0 auto 220px;
+  /* Landscape and never taller than ~70% of the screen, so the whole film frame
+     and its button are in view at once. */
+  width: min(72%, 1180px, 70lvh * 1.6);
 }
-.s-about__medias::before,
+.s-about__medias::before {
+  content: "";
+  display: block;
+  padding-top: 62.5%;
+}
 .s-about__video::before {
   content: "";
   display: block;
@@ -98,19 +104,19 @@
   display: none;
 }
 .s-about__video--2 {
-  --width: 29%;
-  top: 25%;
+  --width: 23%;
+  top: 18%;
   left: calc(100% - var(--width) * 0.5);
   width: var(--width);
 }
 .s-about__video--3 {
-  --width: 22%;
-  top: 35%;
+  --width: 18%;
+  top: 34%;
   right: calc(100% - var(--width) * 0.5);
   width: var(--width);
 }
 .s-about__video--4 {
-  --width: 23.15%;
+  --width: 19%;
   top: 100%;
   right: 57.5%;
   margin-top: calc(var(--width) * -0.5);
@@ -152,7 +158,7 @@
 @media (max-width: 1536px) {
   .section.story.s-about { padding-top: 198px; }
   .s-about__suptitle { font-size: 24px; }
-  .s-about__medias { margin-bottom: 234px; width: 59%; }
+  .s-about__medias { margin-bottom: 200px; width: min(78%, 70lvh * 1.6); }
 }
 @media (max-width: 1280px) {
   .section.story.s-about { padding: 144px 0 234px; }
@@ -163,7 +169,7 @@
   .section.story.s-about { padding: 198px 0 288px; }
   .s-about__suptitle { font-size: 20px; }
   .s-about__title { font-size: min(97px, 12.2656vw); }
-  .s-about__medias { margin-bottom: 144px; width: 70vw; }
+  .s-about__medias { margin-bottom: 144px; width: 84vw; }
   .s-about__text { text-indent: 0; }
 }
 @media (max-width: 767px) {
@@ -257,7 +263,7 @@
 .s-about__watch {
   position: absolute;
   left: 50%;
-  bottom: 7%;
+  top: 50%;
   z-index: 2;
   display: inline-flex;
   align-items: center;
@@ -271,12 +277,12 @@
   font: 600 18px/1 var(--font--heading-sans);
   letter-spacing: -0.02em;
   cursor: pointer;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%) rotate(-2deg);
   transition: transform 0.25s, box-shadow 0.25s;
 }
 .s-about__watch:hover,
 .s-about__watch:focus-visible {
-  transform: translate(calc(-50% - 2px), -2px);
+  transform: translate(calc(-50% - 2px), calc(-50% - 2px)) rotate(0deg);
   box-shadow: 5px 5px 0 var(--ink);
 }
 .s-about__watch:focus-visible {

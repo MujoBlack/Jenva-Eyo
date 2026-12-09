@@ -2,22 +2,28 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { SHOWS, UPCOMING, type Show } from "@/lib/content";
+import "./live-shows.css";
 
 const BOOKING_EMAIL = "bookingsslfiq@gmail.com";
 
 /**
- * Live Shows as a sideways ticket strip: upcoming shows as yellow tickets,
- * then past shows as cards with their clip. Moves with a swipe, a sideways
- * trackpad scroll, a mouse drag, the arrow buttons, or the Coming up / Past
- * shows switch. Vertical scrolling is never captured.
+ * Live Shows on a timeline (canvas mockup "Strip 4"): every show hangs from a
+ * dot on one line with its date above it. Coming-up tickets come first (their
+ * dots pulse), a "You are here · Now" sticker splits future from past, then the
+ * past shows follow as full-bleed video cards. Moves with a swipe, a sideways
+ * trackpad scroll, a mouse drag, the arrows, or the Coming up / Past shows
+ * switch. Vertical page scrolling is never captured.
  */
 export default function LiveShows() {
+  const root = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
-  const pastStart = useRef<HTMLDivElement>(null);
+  const now = useRef<HTMLDivElement>(null);
+  const btns = useRef<(HTMLButtonElement | null)[]>([]);
   const [progress, setProgress] = useState(0);
   const [onPast, setOnPast] = useState(false);
+  const [knob, setKnob] = useState<{ left: number; width: number } | null>(null);
 
-  // Track position for the progress bar and the switch.
+  // Position: progress bar, arrows and the switch.
   useEffect(() => {
     const el = strip.current;
     if (!el) return;
@@ -26,7 +32,7 @@ export default function LiveShows() {
       raf = 0;
       const max = el.scrollWidth - el.clientWidth;
       setProgress(max > 0 ? el.scrollLeft / max : 0);
-      const mark = pastStart.current;
+      const mark = now.current;
       setOnPast(!!mark && el.scrollLeft + el.clientWidth * 0.5 > mark.offsetLeft);
     };
     const onScroll = () => {
@@ -42,19 +48,37 @@ export default function LiveShows() {
     };
   }, []);
 
-  // Deal the cards in, once, the first time the strip comes into view.
+  // The sliding knob behind the active switch button.
   useEffect(() => {
-    const el = strip.current;
+    const place = () => {
+      const b = btns.current[onPast ? 1 : 0];
+      if (b) setKnob({ left: b.offsetLeft, width: b.offsetWidth });
+    };
+    place();
+    window.addEventListener("resize", place);
+    document.fonts?.ready.then(place).catch(() => {});
+    return () => window.removeEventListener("resize", place);
+  }, [onPast]);
+
+  // Draw the line and drop the cards in, once, when the strip first shows.
+  useEffect(() => {
+    const el = root.current;
     if (!el || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    el.classList.add("js-deal");
+    el.classList.add("js-in");
     const io = new IntersectionObserver(
       (es) => {
         if (!es.some((e) => e.isIntersecting)) return;
-        el.classList.add("is-dealt");
+        el.classList.add("is-in");
         io.disconnect();
+        // A small sideways nudge tells people the strip moves.
+        const vp = strip.current;
+        if (vp && vp.scrollLeft < 4) {
+          window.setTimeout(() => vp.scrollTo({ left: 140, behavior: "smooth" }), 1500);
+          window.setTimeout(() => vp.scrollLeft < 160 && vp.scrollTo({ left: 0, behavior: "smooth" }), 2300);
+        }
       },
-      { threshold: 0.25 },
+      { threshold: 0.2 },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -114,144 +138,106 @@ export default function LiveShows() {
   const step = (dir: 1 | -1) => {
     const el = strip.current;
     if (!el) return;
-    const card = el.querySelector<HTMLElement>(".ticket, .past-card");
-    const by = card ? card.offsetWidth + 20 : el.clientWidth * 0.8;
-    el.scrollBy({ left: dir * by, behavior: "smooth" });
+    // A page at a time: as many whole cards as fit on screen.
+    const card = el.querySelector<HTMLElement>(".lv-item");
+    const w = card ? card.offsetWidth + 22 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * Math.max(w, Math.floor((el.clientWidth * 0.9) / w) * w), behavior: "smooth" });
   };
   const jump = (past: boolean) => {
     const el = strip.current;
     if (!el) return;
-    const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
-    el.scrollTo({ left: past && pastStart.current ? pastStart.current.offsetLeft - pad : 0, behavior: "smooth" });
+    const pad = parseFloat(getComputedStyle(el.firstElementChild as HTMLElement).paddingLeft) || 0;
+    el.scrollTo({ left: past && now.current ? now.current.offsetLeft - pad : 0, behavior: "smooth" });
   };
 
   return (
-    <div className="live-strip-wrap">
-      <div className="live-strip-bar">
-        <div className="tabs-wrap live-switch" role="group" aria-label="Show">
-          <button type="button" className={`tab-btn${onPast ? "" : " is-on"}`} aria-pressed={!onPast} onClick={() => jump(false)}>
-            <div className="tab-inner">
-              <div className="label">Coming up</div>
-            </div>
+    <div className={`lv${onPast ? " on-past" : ""}`} ref={root}>
+      <div className="lv-bar">
+        <div className="lv-switch" role="group" aria-label="Show">
+          <span className="lv-knob" aria-hidden="true" style={knob ? { left: knob.left, width: knob.width } : undefined} />
+          <button type="button" ref={(b) => { btns.current[0] = b; }} aria-pressed={!onPast} onClick={() => jump(false)}>
+            Coming up <i>{UPCOMING.length}</i>
           </button>
-          <button type="button" className={`tab-btn${onPast ? " is-on" : ""}`} aria-pressed={onPast} onClick={() => jump(true)}>
-            <div className="tab-inner">
-              <div className="label">Past shows</div>
-            </div>
+          <button type="button" ref={(b) => { btns.current[1] = b; }} aria-pressed={onPast} onClick={() => jump(true)}>
+            Past shows <i>{SHOWS.length}</i>
           </button>
         </div>
-        <div className="live-arrows">
-          <button type="button" className="live-arrow" aria-label="Scroll back" onClick={() => step(-1)} disabled={progress <= 0.001}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
+        <div className="lv-arrows">
+          <button type="button" className="lv-arrow" aria-label="Scroll back" onClick={() => step(-1)} disabled={progress <= 0.01}>
+            ←
           </button>
-          <button type="button" className="live-arrow" aria-label="Scroll forward" onClick={() => step(1)} disabled={progress >= 0.999}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
+          <button type="button" className="lv-arrow" aria-label="Scroll forward" onClick={() => step(1)} disabled={progress >= 0.99}>
+            →
           </button>
         </div>
       </div>
 
-      <div className="live-strip" ref={strip} aria-label="Live shows" role="region" tabIndex={0}>
-        {UPCOMING.map((u, i) => (
-          <Ticket key={u.name} name={u.name} when={u.when} index={i} />
-        ))}
-        <div className="live-divider" ref={pastStart} aria-hidden="true">
-          <span>Past shows</span>
+      <div className="lv-vp" ref={strip} aria-label="Live shows" role="region" tabIndex={0}>
+        <div className="lv-row">
+          <span className="lv-line" aria-hidden="true" />
+          {UPCOMING.map((u, i) => (
+            <div className="lv-item is-up" key={u.name} style={{ "--i": i } as React.CSSProperties}>
+              <span className="lv-lbl">{u.when}</span>
+              <span className="lv-dot" aria-hidden="true" />
+              <span className="lv-stem" aria-hidden="true" />
+              <Ticket {...u} />
+            </div>
+          ))}
+          <div className="lv-now" ref={now} style={{ "--i": UPCOMING.length } as React.CSSProperties}>
+            <span className="sticker sticker--coral lv-now-pill">You are here · Now</span>
+            <span className="lv-now-ln" aria-hidden="true" />
+          </div>
+          {SHOWS.map((show, i) => (
+            <div className="lv-item" key={show.name} style={{ "--i": UPCOMING.length + 1 + i } as React.CSSProperties}>
+              <span className="lv-lbl">{show.date}</span>
+              <span className="lv-dot" aria-hidden="true" />
+              <span className="lv-stem" aria-hidden="true" />
+              <PastCard show={show} />
+            </div>
+          ))}
         </div>
-        {SHOWS.map((show, i) => (
-          <PastCard key={show.city} show={show} index={UPCOMING.length + i} />
-        ))}
       </div>
 
-      <div className="live-progress" aria-hidden="true">
-        <div className="live-progress-fill" style={{ transform: `scaleX(${0.08 + progress * 0.92})` }} />
+      <div className="lv-foot">
+        <div className="lv-prog" aria-hidden="true">
+          <i style={{ width: `${12 + progress * 88}%` }} />
+        </div>
+        <button type="button" className={`lv-more${progress >= 0.99 ? " is-done" : ""}`} onClick={() => step(1)} tabIndex={-1} aria-hidden="true">
+          {onPast ? "More past shows" : "Drag for past shows"} <span>→</span>
+        </button>
       </div>
     </div>
   );
 }
 
-/**
- * Tilt and shine: the card leans toward a mouse pointer and a soft light
- * follows it. Mouse only, and never while the strip is being dragged.
- */
-function useTilt() {
-  const frame = useRef(0);
-  const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  return {
-    onPointerMove(e: React.PointerEvent<HTMLElement>) {
-      if (e.pointerType !== "mouse" || reduce()) return;
-      const card = e.currentTarget;
-      if (card.closest(".is-dragging")) return;
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      cancelAnimationFrame(frame.current);
-      frame.current = requestAnimationFrame(() => {
-        card.style.setProperty("--rx", `${(x * 12).toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${(-y * 12).toFixed(2)}deg`);
-        card.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
-        card.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
-        card.classList.add("is-tilting");
-      });
-    },
-    onPointerLeave(e: React.PointerEvent<HTMLElement>) {
-      cancelAnimationFrame(frame.current);
-      const card = e.currentTarget;
-      card.classList.remove("is-tilting");
-      card.style.removeProperty("--rx");
-      card.style.removeProperty("--ry");
-    },
-  };
-}
-
-/**
- * An upcoming show. Hovering the stub makes it sag on its perforation; pressing
- * "Get notified" tears it off, then opens the email.
- */
-function Ticket({ name, when, index }: { name: string; when: string; index: number }) {
-  const tilt = useTilt();
-  const [torn, setTorn] = useState(false);
+/** An upcoming show as a ticket with real notch cut-outs. */
+function Ticket({ name, tag, note, big, tone }: (typeof UPCOMING)[number]) {
   const href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(`Tell me about ${name}`)}`;
-
-  const onCta = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    e.preventDefault();
-    setTorn(true);
-    window.setTimeout(() => (window.location.href = href), 700);
-    window.setTimeout(() => setTorn(false), 2600);
-  };
-
   return (
-    <article className={`ticket${torn ? " is-torn" : ""}`} style={{ "--i": index } as React.CSSProperties} {...tilt}>
-      <span className="card-glare" aria-hidden="true" />
-      <div className="ticket-top">
-        <div className="label">Coming up · {String(index + 1).padStart(2, "0")}</div>
-        <h3 className="ticket-name">{name}</h3>
-      </div>
-      <div className="ticket-stub">
-        <div className="ticket-tear" aria-hidden="true" />
-        <div className="ticket-bottom">
-          <div className="label">{when}</div>
-          <a className="ticket-cta" href={href} onClick={onCta}>
-            Get notified
+    <article className="lv-tk">
+      <div className={`lv-tk-in lv-${tone}`}>
+        <div className="lv-tk-top">
+          <span className="lv-mono">● Coming up</span>
+          <span className="lv-pill">{tag}</span>
+        </div>
+        <h3 className="lv-tk-name">{name}</h3>
+        <div className="lv-mono lv-dim">{note}</div>
+        <div className="lv-dash" aria-hidden="true" />
+        <div className="lv-tk-ft">
+          <span className="lv-big">{big}</span>
+          <a className="lv-go" href={href}>
+            Get notified →
           </a>
         </div>
       </div>
-      <p className="ticket-note label" aria-live="polite">
-        {torn ? "Opening your email ✓" : ""}
-      </p>
     </article>
   );
 }
 
-/** A past show with its clip, which loads near the screen and plays only while in view. */
-function PastCard({ show, index }: { show: Show; index: number }) {
+/** A past show: its clip fills the whole card. Loads near the screen, plays only while in view. */
+function PastCard({ show }: { show: Show }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
-  const tilt = useTilt();
 
   useEffect(() => {
     const video = ref.current;
@@ -284,35 +270,23 @@ function PastCard({ show, index }: { show: Show; index: number }) {
   }, []);
 
   return (
-    <article className="past-card" style={{ "--i": index } as React.CSSProperties} {...tilt}>
-      <span className="card-glare" aria-hidden="true" />
-      <div className="past-media">
-        <video
-          ref={ref}
-          muted
-          loop
-          playsInline
-          preload={load ? "metadata" : "none"}
-          poster={`/media/${show.video}-poster.jpg`}
-          src={load ? `/media/${show.video}.mp4` : undefined}
-        />
-        <span className="past-badge label">Played</span>
-      </div>
-      <div className="past-body">
-        <h3 className="past-name">{show.city}</h3>
-        <p className="label past-caption">
-          {show.caption}
-          {show.mention && (
-            <>
-              <a href={show.mention.href} target="_blank" rel="noopener">
-                {show.mention.text}
-              </a>
-              {show.mention.after}
-            </>
-          )}
-        </p>
-        <a className="past-link" href={show.insta} target="_blank" rel="noopener">
-          {show.watchLabel ?? "Watch on Insta"} ↗
+    <article className="lv-pc">
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload={load ? "metadata" : "none"}
+        poster={`/media/${show.video}-poster.jpg`}
+        src={load ? `/media/${show.video}.mp4` : undefined}
+      />
+      <span className="lv-shade" aria-hidden="true" />
+      <span className="lv-pill lv-pill--coral lv-pc-date">{show.date}</span>
+      <div className="lv-pc-bd">
+        <div className="lv-mono">{show.place}</div>
+        <h3 className="lv-pc-name">{show.name}</h3>
+        <a className="lv-watch" href={show.insta} target="_blank" rel="noopener">
+          ▶ {show.watchLabel ?? "Watch on Insta"}
         </a>
       </div>
     </article>

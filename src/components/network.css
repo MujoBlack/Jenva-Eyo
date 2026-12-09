@@ -9,7 +9,7 @@
   --cell-size: calc(var(--content-size) * 0.5);
   position: relative;
   z-index: 2;
-  height: 500lvh;
+  height: 340lvh;
   background: var(--ink);
   color: var(--ink);
   font-family: var(--font--heading-sans);
@@ -18,7 +18,7 @@
 }
 @media (max-width: 1280px) { .s-net { --content-size: calc(18.6667 * var(--r)); } }
 @media (max-width: 987px) { .s-net { --cell-size: calc(var(--content-size) * 0.25); } }
-@media (max-width: 576px) { .s-net { height: 300lvh; } }
+@media (max-width: 576px) { .s-net { height: 240lvh; } }
 
 .s-net__inner {
   position: fixed;

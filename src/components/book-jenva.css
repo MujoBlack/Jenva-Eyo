@@ -8,7 +8,7 @@
   --sun: var(--_colors---color--yellow, #ffda3d);
   --coral: #ff8a5c;
   --off: var(--_spacing---site-padding--main, 20px);
-  --margin: 50lvh;
+  --margin: 30lvh;
   position: relative;
   z-index: 2;
   background: var(--cream);
@@ -16,7 +16,7 @@
   font-family: var(--font--heading-sans);
   overflow: clip;
 }
-@media (max-width: 1280px) { .s-book { --margin: 35lvh; } }
+@media (max-width: 1280px) { .s-book { --margin: 22lvh; } }
 
 .s-book__container {
   display: flex;

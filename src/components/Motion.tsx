@@ -34,17 +34,17 @@ function preloaderAndHero() {
     .fromTo(".right-hero-year", { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power1.in" }, 2.54);
 
   // i-0608b2f1: the photo ring spins forever
-  gsap.to(".circle-wrapper", { rotation: 360, duration: 20, ease: "none", repeat: -1 });
 }
 
 function navigation() {
   // Nav pills fill like progress bars while their section scrolls by.
   const fills: [string, string, number][] = [
-    ["base", "section.base", 0.5], // i-6c02fc89
-    ["makes", "section.makes", 0.8], // i-6a306ccb
-    ["skills", "section.skills", 0.5], // i-2df63148
-    ["story", "section.story", 0.5], // i-0e72ea1d
-    ["signal", ".mask", 0.5], // i-2af58be2
+    ["base", "section.base", 0.5],
+    ["story", "#story", 0.5],
+    ["skills", "section.skills", 0.5],
+    ["makes", "#makes", 0.8],
+    ["network", "#network", 0.5],
+    ["book", "#book", 0.5],
   ];
   for (const [key, trigger, scrub] of fills) {
     gsap.fromTo(
@@ -155,59 +155,6 @@ function story() {
   }
 }
 
-function signal() {
-  // i-eef0c60c: the "Start the rhythm" block and the photo ring zoom.
-  const labelChars = SplitText.create(".label-wrap-signal > *", { type: "chars" }).chars;
-  const lines = SplitText.create(".heading-signal", { type: "lines", mask: "lines" }).lines;
-
-  gsap
-    .timeline({
-      defaults: { ease: "power1.in" },
-      scrollTrigger: { trigger: "section.signal", start: "top top", end: "bottom bottom", scrub: 0.8 },
-    })
-    .fromTo(labelChars, { opacity: 0, yPercent: 100 }, { opacity: 1, yPercent: 0, duration: 0.2, stagger: { amount: 1, from: "end" } }, 0)
-    .to(labelChars, { opacity: 0, yPercent: -100, duration: 0.2, stagger: { amount: 1, from: "start" } }, 2.88)
-    .fromTo(lines, { opacity: 0, yPercent: -100 }, { opacity: 1, yPercent: 0, duration: 1, stagger: { amount: 0.3 } }, 0.16)
-    .to(lines, { yPercent: 100, duration: 1, stagger: { amount: 0.3 } }, 2.35)
-    .fromTo(".button-wrap-signal", { opacity: 0, yPercent: 100 }, { opacity: 1, yPercent: 0, duration: 0.33 }, 0.15)
-    .to(".button-wrap-signal", { opacity: 0, duration: 0.33 }, 2.89)
-    .fromTo(".circle-wrapper", { yPercent: 0, scale: 1 }, { yPercent: 110, scale: 2.75, duration: 2.5, ease: "power3.inOut" }, 3.01);
-}
-
-function photoRing() {
-  // Custom script: place the 24 photos on a circle, each turned to the tangent.
-  const wrapper = document.querySelector<HTMLElement>(".circle-wrapper");
-  const items = q(".circle-image");
-  if (!wrapper || !items.length) return;
-  const r = Math.min(wrapper.offsetWidth, wrapper.offsetHeight) / 2 - 50;
-  const step = 360 / items.length;
-  items.forEach((item, i) => {
-    const angle = step * i;
-    const rad = (angle * Math.PI) / 180;
-    gsap.set(item, {
-      x: Math.cos(rad) * r,
-      y: Math.sin(rad) * r,
-      rotation: angle + 90,
-      transformOrigin: "50% 50%",
-      position: "absolute",
-    });
-  });
-}
-
-function footer() {
-  // i-ddfb1295: endless logo marquee.
-  gsap.fromTo(".footer-marquee-item-wrap", { xPercent: 0 }, { xPercent: -100, duration: 20, ease: "none", repeat: -1 });
-
-  // IX2 "Divider / Expand"
-  for (const divider of q(".section-divider")) {
-    gsap.fromTo(
-      divider,
-      { width: "0%" },
-      { width: "100%", duration: 1, ease: "sine.out", scrollTrigger: { trigger: divider, start: "top bottom" } },
-    );
-  }
-}
-
 function heroCover() {
   // The hero is sticky for the whole page and later sections paint over it.
   // Safari sometimes lets its video layer show through those sections, so once
@@ -232,7 +179,6 @@ function heroCover() {
 
 export default function Motion() {
   useGSAP(() => {
-    photoRing();
     heroCover();
     const mm = gsap.matchMedia();
 
@@ -244,8 +190,6 @@ export default function Motion() {
         vibeHeadline();
         tracks();
         story();
-        signal();
-        footer();
         ScrollTrigger.refresh();
       });
       let live = true;
