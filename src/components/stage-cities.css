@@ -1,7 +1,7 @@
 /* "On stage": port of the 247artists.com Education block (their rem = 18px). */
 .s-stage {
   --ink: #2a2119;
-  --green: #abf139;
+  --green: #ff8a5c; /* coral (was 247 green) */
   --fz: 30px;
   position: relative;
   z-index: 2;
@@ -43,7 +43,18 @@
   height: 200lvh;
   background: var(--ink);
 }
-.s-stage__content::before { bottom: 100%; }
+.s-stage__content::before { display: none; }
+/* The line above the text is drawn in from the section above as it scrolls in (set in StageCities.tsx). */
+.s-stage__lead {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  width: 1px;
+  height: 0;
+  background: var(--ink);
+  pointer-events: none;
+}
 .s-stage__content::after { top: 100%; }
 .s-stage__glow {
   position: absolute;
@@ -53,7 +64,7 @@
   width: calc(var(--content-diag, 600px) * 1.75);
   height: calc(var(--content-diag, 600px) * 2);
   border-radius: 999rem;
-  background: radial-gradient(closest-side, rgba(171, 241, 57, 0.9) 25%, rgba(171, 241, 57, 0));
+  background: radial-gradient(closest-side, rgba(255, 138, 92, 0.9) 25%, rgba(255, 138, 92, 0));
   will-change: transform;
 }
 .s-stage__suptitle {
@@ -141,7 +152,7 @@
   .s-stage__text { margin-top: 1em; }
   .s-stage__glow {
     border-radius: 0;
-    background: linear-gradient(rgba(171, 241, 57, 0), rgba(171, 241, 57, 0.9) 15%, rgba(171, 241, 57, 0.9) 85%, rgba(171, 241, 57, 0));
+    background: linear-gradient(rgba(255, 138, 92, 0), rgba(255, 138, 92, 0.9) 15%, rgba(255, 138, 92, 0.9) 85%, rgba(255, 138, 92, 0));
   }
   .s-stage__box:nth-last-child(-n + 8) { display: none; }
 }

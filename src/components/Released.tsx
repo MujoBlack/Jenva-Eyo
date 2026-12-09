@@ -162,7 +162,9 @@ export default function Released() {
             w += 1.2;
           }
           tl.fromTo(lines, { end: 0 }, { end: 1, duration: 4, ease: "linear", stagger: -0.05 }, 0.25);
-          tl.fromTo([suptitle, ...split.lines], { y: 0.5 * H }, { y: 0, ease: "power3.out", duration: 1.5, stagger: { each: 0.05 } }, 1);
+          // The sticker lands first and fast, so it is never left floating mid-screen while you scroll.
+          tl.fromTo(suptitle, { y: 0.5 * H }, { y: 0, ease: "power3.out", duration: 0.6 }, 0.6);
+          tl.fromTo(split.lines, { y: 0.5 * H }, { y: 0, ease: "power3.out", duration: 1.5, stagger: { each: 0.05 } }, 1);
           if (W < 987) tl.fromTo(content, { y: "-75%" }, { y: "50%", ease: "power3.inOut", duration: 0.6 }, 0);
           features.forEach((f, i) => {
             f.style.zIndex = String(i);
@@ -242,31 +244,20 @@ export default function Released() {
             return (
               <article key={r.slug} className="s-rel__box">
                 <div className="s-rel__face">
-                  <div className="s-rel__counter">
-                    <span>{num}</span>
-                    <span>{total}</span>
-                  </div>
-                  <div className="s-rel__icon" aria-hidden="true">
-                    <svg viewBox="0 0 71 71" fill="none">
-                      <circle cx="35.5" cy="35.5" r="27" fill={INK} />
-                      <circle cx="35.5" cy="35.5" r="5" fill="#fff" />
-                    </svg>
-                  </div>
-                  <div className="s-rel__text">
-                    <h3 className="s-rel__name">{r.title}</h3>
-                    <p className="s-rel__desc">
-                      {r.year}. {r.line}
-                    </p>
-                  </div>
-                  <div className="s-rel__images">
-                    <button type="button" className="s-rel__image" onClick={() => openVideo(r.yt, r.title)} aria-label={`Play ${r.title}`}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/media/released/${r.slug}.jpg`} alt="" width={640} height={360} loading="lazy" decoding="async" />
-                      <span className="s-rel__play" aria-hidden="true">
-                        ▶ Play
-                      </span>
-                    </button>
-                  </div>
+                  <span className="s-rel__num">
+                    {num} / {total}
+                  </span>
+                  <h3 className="s-rel__name">{r.title}</h3>
+                  <p className="s-rel__desc">
+                    {r.year} · {r.line}
+                  </p>
+                  <button type="button" className="s-rel__image" onClick={() => openVideo(r.yt, r.title)} aria-label={`Play ${r.title}`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/media/released/${r.slug}.jpg`} alt="" width={640} height={360} loading="lazy" decoding="async" />
+                    <span className="s-rel__play" aria-hidden="true">
+                      ▶ Play
+                    </span>
+                  </button>
                 </div>
                 <div className="s-rel__side-counter" aria-hidden="true">
                   {num}

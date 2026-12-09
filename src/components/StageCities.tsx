@@ -72,10 +72,25 @@ export default function StageCities() {
             });
         };
 
+        // The line above the text grows down from the section's top edge, as if the
+        // centre line of the section above carried on into this one, and rests on the text.
+        const lead = el.querySelector<HTMLElement>(".s-stage__lead")!;
+        const drawLead = () => {
+          const H = window.innerHeight;
+          const top = el.getBoundingClientRect().top;
+          const end = content.getBoundingClientRect().top;
+          const p = gsap.utils.clamp(0, 1, (H - top) / (H * 0.75));
+          const e = 1 - Math.pow(1 - p, 3);
+          const len = Math.max(0, (end - top) * e);
+          lead.style.transform = `translate3d(0, ${top}px, 0)`;
+          lead.style.height = `${len}px`;
+        };
+
         const tick = () => {
           const diff = window.scrollY - lastY;
           lastY = window.scrollY;
           if (paused) return;
+          drawLead();
           // Like 247: one scroll sets the direction and the boxes keep going that way
           // (scroll down = they float up, scroll up = they sink) until you scroll the other way.
           if (diff !== 0) dir = diff > 0 ? -1 : 1;
@@ -126,6 +141,7 @@ export default function StageCities() {
   return (
     <section className="s-stage" ref={root}>
       <div className="s-stage__inner">
+        <div className="s-stage__lead" aria-hidden="true" />
         <div className="s-stage__content">
           <h2 className="s-stage__suptitle sticker sticker--cream">On stage</h2>
           <p className="s-stage__title">20 cities and counting</p>
