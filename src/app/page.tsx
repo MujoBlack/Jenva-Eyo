@@ -7,15 +7,8 @@ import Network from "@/components/Network";
 import BookJenva from "@/components/BookJenva";
 import VideoLightbox from "@/components/VideoLightbox";
 import Stickers from "@/components/Stickers";
-import {
-  Footer,
-  Hero,
-  Lives,
-  Navigation,
-  Preloader,
-  Signal,
-  Vibe,
-} from "@/components/Sections";
+import CtaFoot from "@/components/CtaFoot";
+import { Hero, Lives, Navigation, Preloader, Vibe } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -32,10 +25,7 @@ export default function Home() {
         <Released />
         <Network />
         <BookJenva />
-        <div className="mask">
-          <Signal />
-          <Footer />
-        </div>
+        <CtaFoot />
       </main>
       <Motion />
       <VideoLightbox />
