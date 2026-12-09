@@ -1,4 +1,12 @@
 import Motion from "@/components/Motion";
+import StoryAbout from "@/components/StoryAbout";
+import StoryIntro from "@/components/StoryIntro";
+import StageCities from "@/components/StageCities";
+import Released from "@/components/Released";
+import Network from "@/components/Network";
+import BookJenva from "@/components/BookJenva";
+import VideoLightbox from "@/components/VideoLightbox";
+import Stickers from "@/components/Stickers";
 import {
   Footer,
   Hero,
@@ -6,8 +14,6 @@ import {
   Navigation,
   Preloader,
   Signal,
-  Story,
-  Tracks,
   Vibe,
 } from "@/components/Sections";
 
@@ -19,15 +25,21 @@ export default function Home() {
       <main>
         <Hero />
         <Vibe />
-        <Tracks />
+        <StoryIntro />
+        <StoryAbout />
+        <StageCities />
         <Lives />
-        <Story />
+        <Released />
+        <Network />
+        <BookJenva />
         <div className="mask">
           <Signal />
           <Footer />
         </div>
       </main>
       <Motion />
+      <VideoLightbox />
+      <Stickers />
     </>
   );
 }

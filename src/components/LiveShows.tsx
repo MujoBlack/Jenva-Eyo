@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SHOWS, UPCOMING, type Show } from "@/lib/content";
 
 const BOOKING_EMAIL = "bookingsslfiq@gmail.com";
@@ -40,6 +40,24 @@ export default function LiveShows() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
     };
+  }, []);
+
+  // Deal the cards in, once, the first time the strip comes into view.
+  useEffect(() => {
+    const el = strip.current;
+    if (!el || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.classList.add("js-deal");
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        el.classList.add("is-dealt");
+        io.disconnect();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   // Mouse drag (touch and trackpads scroll natively).
@@ -138,28 +156,13 @@ export default function LiveShows() {
 
       <div className="live-strip" ref={strip} aria-label="Live shows" role="region" tabIndex={0}>
         {UPCOMING.map((u, i) => (
-          <article key={u.name} className="ticket">
-            <div className="ticket-top">
-              <div className="label">Coming up · {String(i + 1).padStart(2, "0")}</div>
-              <h3 className="ticket-name">{u.name}</h3>
-            </div>
-            <div className="ticket-tear" aria-hidden="true" />
-            <div className="ticket-bottom">
-              <div className="label">{u.when}</div>
-              <a
-                className="ticket-cta"
-                href={`mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(`Tell me about ${u.name}`)}`}
-              >
-                Get notified
-              </a>
-            </div>
-          </article>
+          <Ticket key={u.name} name={u.name} when={u.when} index={i} />
         ))}
         <div className="live-divider" ref={pastStart} aria-hidden="true">
           <span>Past shows</span>
         </div>
-        {SHOWS.map((show) => (
-          <PastCard key={show.city} show={show} />
+        {SHOWS.map((show, i) => (
+          <PastCard key={show.city} show={show} index={UPCOMING.length + i} />
         ))}
       </div>
 
@@ -170,10 +173,85 @@ export default function LiveShows() {
   );
 }
 
+/**
+ * Tilt and shine: the card leans toward a mouse pointer and a soft light
+ * follows it. Mouse only, and never while the strip is being dragged.
+ */
+function useTilt() {
+  const frame = useRef(0);
+  const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return {
+    onPointerMove(e: React.PointerEvent<HTMLElement>) {
+      if (e.pointerType !== "mouse" || reduce()) return;
+      const card = e.currentTarget;
+      if (card.closest(".is-dragging")) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      cancelAnimationFrame(frame.current);
+      frame.current = requestAnimationFrame(() => {
+        card.style.setProperty("--rx", `${(x * 12).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${(-y * 12).toFixed(2)}deg`);
+        card.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(1)}%`);
+        card.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(1)}%`);
+        card.classList.add("is-tilting");
+      });
+    },
+    onPointerLeave(e: React.PointerEvent<HTMLElement>) {
+      cancelAnimationFrame(frame.current);
+      const card = e.currentTarget;
+      card.classList.remove("is-tilting");
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    },
+  };
+}
+
+/**
+ * An upcoming show. Hovering the stub makes it sag on its perforation; pressing
+ * "Get notified" tears it off, then opens the email.
+ */
+function Ticket({ name, when, index }: { name: string; when: string; index: number }) {
+  const tilt = useTilt();
+  const [torn, setTorn] = useState(false);
+  const href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(`Tell me about ${name}`)}`;
+
+  const onCta = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    e.preventDefault();
+    setTorn(true);
+    window.setTimeout(() => (window.location.href = href), 700);
+    window.setTimeout(() => setTorn(false), 2600);
+  };
+
+  return (
+    <article className={`ticket${torn ? " is-torn" : ""}`} style={{ "--i": index } as React.CSSProperties} {...tilt}>
+      <span className="card-glare" aria-hidden="true" />
+      <div className="ticket-top">
+        <div className="label">Coming up · {String(index + 1).padStart(2, "0")}</div>
+        <h3 className="ticket-name">{name}</h3>
+      </div>
+      <div className="ticket-stub">
+        <div className="ticket-tear" aria-hidden="true" />
+        <div className="ticket-bottom">
+          <div className="label">{when}</div>
+          <a className="ticket-cta" href={href} onClick={onCta}>
+            Get notified
+          </a>
+        </div>
+      </div>
+      <p className="ticket-note label" aria-live="polite">
+        {torn ? "Opening your email ✓" : ""}
+      </p>
+    </article>
+  );
+}
+
 /** A past show with its clip, which loads near the screen and plays only while in view. */
-function PastCard({ show }: { show: Show }) {
+function PastCard({ show, index }: { show: Show; index: number }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
+  const tilt = useTilt();
 
   useEffect(() => {
     const video = ref.current;
@@ -206,7 +284,8 @@ function PastCard({ show }: { show: Show }) {
   }, []);
 
   return (
-    <article className="past-card">
+    <article className="past-card" style={{ "--i": index } as React.CSSProperties} {...tilt}>
+      <span className="card-glare" aria-hidden="true" />
       <div className="past-media">
         <video
           ref={ref}

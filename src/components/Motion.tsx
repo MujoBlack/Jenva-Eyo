@@ -113,6 +113,7 @@ function vibeHeadline() {
 }
 
 function tracks() {
+  if (!document.querySelector(".color-change")) return;
   // i-c4fffa49: each sticky track card shrinks as the next one slides over it.
   for (const card of q(".master-snap-section")) {
     gsap.fromTo(

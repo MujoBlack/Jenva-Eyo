@@ -310,3 +310,137 @@ button.tab-btn {
     display: none;
   }
 }
+
+/* Title pills: a sticker slapped on the page (mockup 4). --acc sets its colour. */
+.sticker.sticker {
+  --acc: var(--_colors---color--yellow, #ffda3d);
+  --ink: #2a2119;
+  display: inline-block;
+  margin: 0 0 0.5em;
+  padding: 0.3em 0.62em 0.34em;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--acc);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font--heading-sans);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transform: rotate(-3deg);
+  transform-origin: 30% 60%;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.sticker.sticker:hover {
+  transform: rotate(0) translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.js-stickers .sticker:not(.is-in) {
+  opacity: 0;
+}
+.js-stickers .sticker.is-in {
+  animation: sticker-stamp 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes sticker-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1.6);
+  }
+}
+.sticker--cream.sticker { --acc: var(--_colors---bg--bg-1, #ebe8db); }
+.sticker--coral.sticker { --acc: #ff8a5c; }
+.sticker--green.sticker { --acc: #abf139; }
+.sticker--purple.sticker { --acc: #a67eff; }
+.sticker--label.sticker { font-family: var(--font--ui, monospace); font-size: 14px; letter-spacing: 0.02em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  .js-stickers .sticker:not(.is-in) { opacity: 1; }
+  .js-stickers .sticker.is-in { animation: none; }
+  .sticker.sticker, .sticker.sticker:hover { transition: none; }
+}
+
+/* Live Shows micro-interactions: deal in, tilt + shine, tear-off stub. */
+.ticket,
+.past-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  transform: perspective(800px) rotateX(var(--ry)) rotateY(var(--rx)) translateY(var(--lift));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ticket:hover,
+.past-card:hover {
+  --lift: -8px;
+  transform: perspective(800px) rotateX(var(--ry)) rotateY(var(--rx)) translateY(var(--lift));
+}
+.ticket.is-tilting,
+.past-card.is-tilting {
+  transition-duration: 0.12s;
+}
+.card-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.past-card {
+  position: relative;
+}
+.is-tilting > .card-glare {
+  opacity: 1;
+}
+.live-strip.js-deal:not(.is-dealt) .ticket,
+.live-strip.js-deal:not(.is-dealt) .past-card {
+  opacity: 0;
+}
+.live-strip.is-dealt .ticket,
+.live-strip.is-dealt .past-card {
+  animation: deal-in 0.75s cubic-bezier(0.2, 0.9, 0.25, 1.05) backwards;
+  animation-delay: calc(var(--i, 0) * 0.12s);
+}
+@keyframes deal-in {
+  from {
+    opacity: 0;
+    transform: perspective(800px) translate(-420px, 60px) rotate(-18deg);
+  }
+}
+.ticket-stub {
+  position: relative;
+  z-index: 1;
+  background: inherit;
+  border-radius: 0 0 var(--_spacing---radius--radius-3) var(--_spacing---radius--radius-3);
+  transform-origin: 12% 0;
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ticket-stub:hover {
+  transform: rotate(1.6deg) translateY(3px);
+}
+.ticket.is-torn .ticket-stub {
+  transform: translateY(240px) rotate(14deg);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.7s ease-in;
+}
+.ticket-note {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 40px;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.3s 0.35s;
+  pointer-events: none;
+}
+.ticket.is-torn .ticket-note {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket,
+  .past-card,
+  .ticket-stub {
+    transition: none;
+  }
+}

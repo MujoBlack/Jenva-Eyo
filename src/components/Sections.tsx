@@ -203,7 +203,7 @@ export function Lives() {
       <section id="skills" className="section skills">
         <div className="w-layout-blockcontainer main-container w-container">
           <div className="headline-skills">
-            <div className="label">Live Shows</div>
+            <div className="label sticker sticker--label">Live Shows</div>
             <div className="heading-skills">
               <h2 className="heading-large">We don’t just perform we ignite energy.</h2>
             </div>
