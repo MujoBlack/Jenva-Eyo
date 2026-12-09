@@ -20,10 +20,10 @@ gsap.registerPlugin(ScrollTrigger, CustomEase, useGSAP);
  */
 
 const TILES = [
-  { name: "Collaborate", role: "With other artists", img: "network/sofa.jpg" },
-  { name: "Perform", role: "Afro Summer Jam", img: "network/stage.jpg" },
+  { name: "Collaborate", role: "With other artists", img: "network/collaborate.jpg" },
+  { name: "Perform", role: "Festival stages", img: "network/perform.jpg" },
   { name: "Style", role: "Afrique, on and off stage", img: "network/afrique.jpg" },
-  { name: "On air", role: "Jam On Radio", img: "network/radio.jpg" },
+  { name: "Live", role: "Mic in hand, every night", img: "network/live.jpg" },
 ];
 const SECONDS = Array.from({ length: 24 }, (_, i) => String((i % 12) * 5).padStart(2, "0"));
 
@@ -404,7 +404,7 @@ export default function Network() {
             Always on.
           </h2>
           <p className="s-net__text">
-            Stage lights, radio mics, late-night collabs and the Afrique fit. Jenva&rsquo;s world never switches off,
+            Stage lights, festival crowds, late-night collabs and the Afrique fit. Jenva&rsquo;s world never switches off,
             and it moves with everyone in it.
           </p>
         </div>
