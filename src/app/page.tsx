@@ -8,12 +8,13 @@ import BookJenva from "@/components/BookJenva";
 import VideoLightbox from "@/components/VideoLightbox";
 import Stickers from "@/components/Stickers";
 import CtaFoot from "@/components/CtaFoot";
-import { Hero, Lives, Navigation, Preloader, Vibe } from "@/components/Sections";
+import StickerNav from "@/components/StickerNav";
+import { Hero, Lives, Preloader, Vibe } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
-      <Navigation />
+      <StickerNav />
       <Preloader />
       <main>
         <Hero />

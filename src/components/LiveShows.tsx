@@ -7,7 +7,7 @@ import "./live-shows.css";
 const BOOKING_EMAIL = "bookingsslfiq@gmail.com";
 
 /**
- * Live Shows on a timeline (canvas mockup "Strip 4"): every show hangs from a
+ * Live Shows on a timeline (canvas mockup "Strip 4", tickets from "Clean strip"): every show hangs from a
  * dot on one line with its date above it. Coming-up tickets come first (their
  * dots pulse), a "You are here · Now" sticker splits future from past, then the
  * past shows follow as full-bleed video cards. Moves with a swipe, a sideways
@@ -210,24 +210,33 @@ export default function LiveShows() {
   );
 }
 
-/** An upcoming show as a ticket with real notch cut-outs. */
-function Ticket({ name, tag, note, big, tone }: (typeof UPCOMING)[number]) {
+/**
+ * An upcoming show as a ticket (canvas mockup "Clean strip"). The notches are real
+ * cut-outs: three masked layers (offset shadow, ink outline, colour face) instead of
+ * a drop-shadow filter, so hovering stays smooth.
+ */
+function Ticket({ name, when, tag, note, big, tone }: (typeof UPCOMING)[number]) {
   const href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent(`Tell me about ${name}`)}`;
   return (
     <article className="lv-tk">
-      <div className={`lv-tk-in lv-${tone}`}>
-        <div className="lv-tk-top">
-          <span className="lv-mono">● Coming up</span>
-          <span className="lv-pill">{tag}</span>
-        </div>
-        <h3 className="lv-tk-name">{name}</h3>
-        <div className="lv-mono lv-dim">{note}</div>
-        <div className="lv-dash" aria-hidden="true" />
-        <div className="lv-tk-ft">
-          <span className="lv-big">{big}</span>
-          <a className="lv-go" href={href}>
-            Get notified →
-          </a>
+      <span className="lv-tk-sh" aria-hidden="true" />
+      <div className="lv-tk-ol">
+        <div className={`lv-tk-in lv-${tone}`}>
+          <div className="lv-tk-top">
+            <span className="lv-mono">● Jenva live</span>
+            <span className="lv-pill">{tag}</span>
+          </div>
+          <h3 className="lv-tk-name">{name}</h3>
+          <div className="lv-mono lv-dim">{note}</div>
+          <div className="lv-big">{big}</div>
+          <div className="lv-mono">{when}</div>
+          <div className="lv-dash" aria-hidden="true" />
+          <div className="lv-tk-ft">
+            <span className="lv-bc" aria-hidden="true" />
+            <a className="lv-go" href={href}>
+              Get notified →
+            </a>
+          </div>
         </div>
       </div>
     </article>

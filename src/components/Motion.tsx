@@ -36,36 +36,6 @@ function preloaderAndHero() {
   // i-0608b2f1: the photo ring spins forever
 }
 
-function navigation() {
-  // Nav pills fill like progress bars while their section scrolls by.
-  const fills: [string, string, number][] = [
-    ["base", "section.base", 0.5],
-    ["story", "#story", 0.5],
-    ["skills", "section.skills", 0.5],
-    ["makes", "#makes", 0.8],
-    ["network", "#network", 0.5],
-    ["book", "#book", 0.5],
-  ];
-  for (const [key, trigger, scrub] of fills) {
-    gsap.fromTo(
-      `.nav-link-bg.${key}`,
-      { width: "0%" },
-      {
-        width: "100%",
-        ease: "power1.in",
-        scrollTrigger: { trigger, start: "top bottom", end: "bottom bottom", scrub },
-      },
-    );
-  }
-
-  // i-71c232d3: nav text turns black once the hero has scrolled away.
-  gsap.to("[data-link='color-change']", {
-    color: "black",
-    ease: "expo.out",
-    scrollTrigger: { trigger: ".navigation-change-color", start: "top top", end: "top top-=1", scrub: 0.4 },
-  });
-}
-
 function vibeHeadline() {
   // i-8a76b2ea: four phrases rise in and out, char by char, while the photos scroll.
   const tl = gsap.timeline({
@@ -186,7 +156,6 @@ export default function Motion() {
       preloaderAndHero();
       // Split text only once the real fonts are in, so lines break where they will stay.
       const scrollScenes = context.add("scrollScenes", () => {
-        navigation();
         vibeHeadline();
         tracks();
         story();

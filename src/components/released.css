@@ -19,7 +19,7 @@
   z-index: 2;
   padding: 60lvh 0 20lvh;
   /* Shortened from 247's 500lvh for 5 boxes (Calvin: fewer scrolls). */
-  height: calc(340lvh + (var(--count, 5) - 5) * 40lvh);
+  height: calc(290lvh + (var(--count, 5) - 5) * 34lvh);
   background: var(--sun);
   color: var(--ink);
   font-family: var(--font--heading-sans);
@@ -33,7 +33,7 @@
   .s-rel {
     --feature-depth: calc(1.6667 * var(--r));
     --feature-width: var(--grid-width);
-    height: calc(300lvh + (var(--count, 5) - 5) * 36lvh);
+    height: calc(260lvh + (var(--count, 5) - 5) * 30lvh);
   }
 }
 

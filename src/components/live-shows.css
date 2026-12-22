@@ -215,51 +215,79 @@
 }
 .lv-pill--coral { background: var(--coral); }
 
-/* Upcoming ticket: real notch cut-outs (mask), outline from drop-shadows on the wrapper. */
+/* Upcoming ticket ("Clean strip"): real notch cut-outs. Three masked layers, no filter:
+   the offset shadow, the ink outline, and the colour face inset by the outline width
+   (its notches are larger by the same width, so the ink rings each notch). */
 .lv-tk {
-  width: 300px;
-  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink))
-    drop-shadow(0 -1.5px 0 var(--ink)) drop-shadow(4px 4px 0 var(--ink));
-}
-.lv-tk-in {
-  --ny: 258px;
+  --ny: 292px;
   --nr: 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-sizing: border-box;
-  height: 360px;
-  padding: 20px 22px;
-  border-radius: 20px;
+  --b: 1.5px;
+  position: relative;
+  width: 280px;
+  height: 420px;
+}
+.lv-tk-sh,
+.lv-tk-ol {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(20px + var(--b));
+  background: var(--ink);
   -webkit-mask: radial-gradient(circle var(--nr) at 0 var(--ny), #0000 98%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle var(--nr) at 100% var(--ny), #0000 98%, #000) right / 51% 100% no-repeat;
   mask: radial-gradient(circle var(--nr) at 0 var(--ny), #0000 98%, #000) left / 51% 100% no-repeat,
     radial-gradient(circle var(--nr) at 100% var(--ny), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+.lv-tk-sh { transform: translate(4px, 4px); }
+.lv-tk-ol {
+  padding: var(--b);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.lv-tk-in {
+  --y: calc(var(--ny) - var(--b));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 20px 22px;
+  border-radius: 20px;
+  -webkit-mask: radial-gradient(circle calc(var(--nr) + var(--b)) at calc(-1 * var(--b)) var(--y), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle calc(var(--nr) + var(--b)) at calc(100% + var(--b)) var(--y), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle calc(var(--nr) + var(--b)) at calc(-1 * var(--b)) var(--y), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle calc(var(--nr) + var(--b)) at calc(100% + var(--b)) var(--y), #0000 98%, #000) right / 51% 100% no-repeat;
 }
 .lv-sun { background: var(--sun); }
 .lv-coral { background: var(--coral); }
 .lv-green { background: var(--green); }
 .lv-tk-top { display: flex; justify-content: space-between; align-items: center; }
 .lv-tk-name {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-family: var(--font--heading-serif);
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 600;
   line-height: 0.92;
   letter-spacing: -0.045em;
 }
+.lv-big {
+  margin-top: auto;
+  font: 600 44px/1 var(--font--heading-sans);
+  letter-spacing: -0.06em;
+}
 .lv-dash {
-  margin: auto -22px 12px;
+  margin: 14px -22px 12px;
   border-top: 2px dashed currentColor;
   opacity: 0.8;
 }
-.lv-tk-ft { display: flex; justify-content: space-between; align-items: center; }
-.lv-big {
-  font: 600 30px var(--font--heading-sans);
-  letter-spacing: -0.06em;
+.lv-tk-ft { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lv-bc {
+  flex: 1;
+  max-width: 110px;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px);
 }
 .lv-go {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-height: 40px;
   padding: 0 14px;
@@ -277,7 +305,7 @@
 .lv-pc {
   position: relative;
   width: 300px;
-  height: 360px;
+  height: 420px;
   overflow: hidden;
   border: 1.5px solid var(--ink);
   border-radius: 20px;
@@ -333,10 +361,12 @@
 }
 .lv-watch:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
 
-.lv-tk,
-.lv-pc { transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.lv-item:hover .lv-tk,
-.lv-item:hover .lv-pc { transform: translateY(-8px); }
+/* Hover: the card lifts off its shadow like the other stickers on the site. */
+.lv-pc { transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s; }
+@media (hover: hover) {
+  .lv-tk:hover .lv-tk-ol { transform: translate(-3px, -3px); }
+  .lv-pc:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--ink); }
+}
 
 /* Progress bar and the "more" hint. */
 .lv-foot {
@@ -394,11 +424,11 @@
 @media (max-width: 767px) {
   .lv-arrows { display: none; }
   .lv-bar { justify-content: flex-start; }
-  .lv-tk, .lv-pc { width: 78vw; max-width: 300px; }
+  .lv-tk, .lv-pc { width: 78vw; max-width: 290px; }
   .lv-vp { -webkit-mask: none; mask: none; }
   .lv-tk-name, .lv-pc-name { font-size: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lv-item.is-up .lv-dot, .lv-more span { animation: none; }
-  .lv-knob, .lv-tk, .lv-pc, .lv-arrow, .lv-watch { transition: none; }
+  .lv-knob, .lv-tk-ol, .lv-pc, .lv-arrow, .lv-watch { transition: none; }
 }

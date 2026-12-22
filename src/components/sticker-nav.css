@@ -1,0 +1,116 @@
+/* Sticker pill nav (canvas mockup "Nav 3"). */
+.snav {
+  --ink: #2a2119;
+  --cream: #ebe8db;
+  position: fixed;
+  inset: 16px 0 auto;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: var(--_spacing---site-padding--main, 24px);
+  pointer-events: none;
+  font-family: var(--font--heading-sans);
+  color: var(--ink);
+}
+.snav > * { pointer-events: auto; }
+.snav-logo,
+.snav-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.snav-logo { background: var(--cream); }
+.snav-cta {
+  background: #ffda3d;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  transform: rotate(-2deg);
+}
+.snav-logo:hover,
+.snav-cta:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.snav-pills {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: rgba(235, 232, 219, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+}
+.snav-pill {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 13px 1px;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s;
+}
+.snav-pill small { font: 500 10px var(--font--ui, monospace); letter-spacing: 0.04em; }
+.snav-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #ffda3d;
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+.snav-pill.is-done .snav-fill { background: #abf139; }
+.snav-pill:hover { border-color: var(--ink); }
+.snav-pill.is-on {
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-3deg);
+  overflow: visible;
+}
+.snav-pill.is-on .snav-fill { border-radius: 999px; }
+
+@media (max-width: 1100px) {
+  .snav-logo { display: none; }
+  .snav-pills { position: static; transform: none; }
+}
+@media (max-width: 767px) {
+  .snav { inset: 10px 0 auto; padding-inline: 10px; }
+  .snav-cta { display: none; }
+  .snav-pills {
+    width: 100%;
+    gap: 2px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: space-between;
+  }
+  .snav-pills::-webkit-scrollbar { display: none; }
+  .snav-pill { padding: 0 9px 1px; font-size: 13.5px; min-height: 32px; }
+  .snav-pill small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snav-pill, .snav-logo, .snav-cta { transition: none; }
+}

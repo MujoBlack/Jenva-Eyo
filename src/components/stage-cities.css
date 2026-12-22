@@ -5,8 +5,8 @@
   --fz: 30px;
   position: relative;
   z-index: 2;
-  height: 150vh;
-  height: 150lvh;
+  height: 130vh;
+  height: 130lvh;
   background: var(--green);
   color: var(--ink);
   clip-path: inset(0);
@@ -39,8 +39,8 @@
   left: 50%;
   z-index: 1;
   width: 1px;
-  height: 150vh;
-  height: 150lvh;
+  height: 130vh;
+  height: 130lvh;
   background: var(--ink);
 }
 .s-stage__content::before { display: none; }
