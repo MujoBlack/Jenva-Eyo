@@ -4,8 +4,8 @@
   position: relative;
   z-index: 3;
   /* No overlap: the bars rise inside this section, so they never cover the Vibe pictures. */
-  height: 700vh;
-  height: 700lvh;
+  height: 300vh;
+  height: 300lvh;
   pointer-events: none;
   color: var(--ink);
   /* Clips the fixed layer below to this section: it is revealed like a curtain. */
@@ -95,14 +95,6 @@
 .s-intro__pill--purple { background: #a67eff; }
 .s-intro__pill--coral { background: #ff8a5c; }
 .s-intro__pill--cream { background: #ebe8db; }
-/* The cream pill grows into this, which matches the Tugende section's background. */
-.s-intro__fill {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: #ebe8db;
-  visibility: hidden;
-}
 .s-intro__canvas {
   position: absolute;
   top: 0;
@@ -136,8 +128,8 @@
 }
 @media (max-width: 576px) {
   .s-intro {
-    height: 500vh;
-    height: 500lvh;
+    height: 240vh;
+    height: 240lvh;
   }
 }
 
@@ -168,7 +160,6 @@
 .s-intro.is-static .word {
   transform: none;
 }
-.s-intro.is-static .s-intro__fill,
 .s-intro.is-static .s-intro__canvas {
   display: none;
 }

@@ -17,8 +17,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
  *   the second line slides left and the small sentence fades in beside it;
  * - the first message leaves upwards and the second one, a paragraph with coloured
  *   pill words (247's "Education / Technology / Network" line), rises in line by line;
- * - the last pill, "gives back", then grows to fill the screen in its cream colour,
- *   which is the background of the Tugende section that follows;
  * - seven thin vertical lines on a canvas close in on the centre, where the
  *   "Our story" centre line carries on.
  * The section overlaps the end of the previous one by one screen, and its colour
@@ -36,13 +34,10 @@ export default function StoryIntro() {
       const el = root.current!;
       const q = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
       const message1 = q<HTMLElement>(".s-intro__message--1");
-      const message2 = q<HTMLElement>(".s-intro__message--2");
       const s1t1 = q<HTMLElement>(".js-s1-t1");
       const s1t2 = q<HTMLElement>(".js-s1-t2");
       const s2 = q<HTMLElement>(".js-s2");
       const s3 = q<HTMLElement>(".js-s3");
-      const pill = q<HTMLElement>(".js-pill-next");
-      const fill = q<HTMLElement>(".s-intro__fill");
       const canvas = q<HTMLCanvasElement>(".s-intro__canvas");
       const inner = q<HTMLElement>(".s-intro__inner");
       const ctx = canvas.getContext("2d")!;
@@ -120,11 +115,6 @@ export default function StoryIntro() {
               word.style.setProperty("--origin-y", `${0.9 * (cy - (w.top + w.height / 2))}px`);
             }
 
-            // Where the "gives back" pill sits once the paragraph is in place.
-            const p = pill.getBoundingClientRect();
-            const pillRadius = p.height / 2;
-            const fromClip = `inset(${p.top}px ${W - p.right}px ${H - p.bottom}px ${p.left}px round ${pillRadius}px)`;
-
             const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 0%", end: "bottom 0%", scrub: 0.25 } });
             tl.fromTo(message1, { y: H }, { y: 0, duration: 0.6, ease: "expo.out" }, 0);
             tl.to(message1.querySelectorAll(".word"), { scale: 1, duration: 0.1, ease: "expo.inOut", stagger: { each: 0.05 } }, 0.9);
@@ -137,12 +127,9 @@ export default function StoryIntro() {
             }
             tl.to(message1, { y: -H, duration: 0.65, ease: "expo.in" }, 1.9);
             tl.fromTo(st3.lines, { y: H * 0.6, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: "expo.out", stagger: { each: 0.06 } }, 2.4);
-            tl.to(lines, { width: 0.75 * lines.small, duration: 2, ease: "power4.in" }, 2.4);
-            // The pill becomes the next section's background.
-            tl.set(fill, { autoAlpha: 1 }, 3.8);
-            tl.fromTo(fill, { clipPath: fromClip }, { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.9, ease: "expo.inOut", immediateRender: false }, 3.8);
-            tl.to(message2, { autoAlpha: 0, duration: 0.3, ease: "none" }, 4.15);
-            tl.to({}, { duration: 0.4 }, 4.7);
+            tl.to(lines, { width: 0.75 * lines.small, duration: 1.2, ease: "power4.in" }, 2.4);
+            // A short hold on the finished paragraph before the next section scrolls over it.
+            tl.to({}, { duration: 0.3 }, 3.6);
 
             // Entrance: six bars of colour rise from the bottom over the previous section.
             const barW = W / BARS;
@@ -221,10 +208,9 @@ export default function StoryIntro() {
             Jenva is <span className="s-intro__pill s-intro__pill--green">pushing boundaries</span>,{" "}
             <span className="s-intro__pill s-intro__pill--purple">blending genres</span> and{" "}
             <span className="s-intro__pill s-intro__pill--coral">breaking stereotypes</span> in the music world, and he always{" "}
-            <span className="s-intro__pill s-intro__pill--cream js-pill-next">gives back</span>.
+            <span className="s-intro__pill s-intro__pill--cream">gives back</span>.
           </p>
         </div>
-        <div className="s-intro__fill" aria-hidden="true" />
         <canvas className="s-intro__canvas" aria-hidden="true" />
       </div>
     </section>

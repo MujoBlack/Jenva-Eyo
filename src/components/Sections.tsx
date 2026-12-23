@@ -5,7 +5,6 @@ import Newsletter from "./Newsletter";
 import { SparkleIcon, StarburstIcon } from "./Icons";
 import {
   LINKS,
-  NAV,
   RING_IMAGES,
   STATS,
   TRACKS,
@@ -17,42 +16,6 @@ import {
 
 function Photo({ img, className = "image-cover", sizes }: { img: Img; className?: string; sizes: string }) {
   return <Image src={img.src} width={img.w} height={img.h} alt="" className={className} sizes={sizes} />;
-}
-
-export function Navigation() {
-  return (
-    <div className="master-navigation">
-      <div className="navbar w-nav" role="banner">
-        <div className="nav-container w-container">
-          <div className="master-navigation-links">
-            <nav className="wrap-navigation-links" aria-label="Main">
-              <a href="#hero" aria-current="page" className="nav-link brand mobile-hidden w-inline-block w--current">
-                <div className="button-label">HOME</div>
-              </a>
-              {NAV.map((item) => {
-                const external = item.href.startsWith("http");
-                return (
-                  <a
-                    key={item.key}
-                    data-link="color-change"
-                    href={item.href}
-                    className={`nav-link ${item.key} w-inline-block`}
-                    {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                  >
-                    <div className="button-label">{item.label}</div>
-                    <div className={`nav-link-bg ${item.key}`} />
-                  </a>
-                );
-              })}
-              <a href={LINKS.paypal} target="_blank" rel="noopener" className="nav-link cta mobile-hidden w-inline-block">
-                <div className="button-label">SUPPORT ME</div>
-              </a>
-            </nav>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 export function Preloader() {

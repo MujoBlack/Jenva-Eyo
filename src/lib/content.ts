@@ -14,11 +14,12 @@ const m = (name: string, w: number, h: number): Img => ({
 });
 
 export const NAV = [
-  { label: "VIBE", href: "#base", key: "base" },
-  { label: "TRACKS", href: "#makes", key: "makes" },
-  { label: "lives", href: "#skills", key: "skills" },
-  { label: "Story", href: LINKS.story, key: "story" },
-  { label: "HILi8", href: "#signal", key: "signal" },
+  { label: "Vibe", href: "#base", key: "base" },
+  { label: "Tugende", href: "#story", key: "story" },
+  { label: "Live", href: "#skills", key: "skills" },
+  { label: "Music", href: "#makes", key: "makes" },
+  { label: "24/7", href: "#network", key: "network" },
+  { label: "Book", href: "#book", key: "book" },
 ] as const;
 
 export const VIBE_PHRASES = [
@@ -31,8 +32,8 @@ export const VIBE_PHRASES = [
 /** Scattered photos in the Vibe section, in the same order and slots as the original layout. */
 export const VIBE_IMAGES: { slot: string; img: Img }[] = [
   { slot: "scroll-image-large _1", img: m("img-9.jpg", 640, 640) },
-  { slot: "scroll-image-vertical _1", img: m("img-3.jpg", 640, 640) },
-  { slot: "scroll-image-small _1", img: m("img-1.jpg", 640, 640) },
+  { slot: "scroll-image-vertical _1", img: m("vibe-skate.jpg", 640, 800) },
+  { slot: "scroll-image-small _1", img: m("vibe-dog.jpg", 640, 800) },
   { slot: "scroll-image-large _2", img: m("img-5.jpg", 640, 640) },
   { slot: "scroll-image-large _3", img: m("img-4.jpg", 640, 640) },
   { slot: "scroll-image-large heading-404", img: m("img-10.jpg", 640, 800) },
@@ -51,7 +52,7 @@ export const VIBE_ROWS: { row: string; items: { slot: string; img: Img }[] }[] =
     row: "scroll-row _2",
     items: [
       { slot: "scroll-image-small _6", img: m("img-7.jpg", 640, 640) },
-      { slot: "scroll-image-large _4", img: m("img-11.jpg", 640, 800) },
+      { slot: "scroll-image-large _4", img: m("vibe-white.jpg", 640, 800) },
     ],
   },
 ];
@@ -63,50 +64,57 @@ export const TRACKS: { title: string; img: Img }[] = [
 ];
 
 export type Show = {
-  city: string;
-  caption: string;
-  mention?: { text: string; href: string; after: string };
+  /** Card title. */
+  name: string;
+  /** Where, shown small above the title. */
+  place: string;
+  /** Date on the timeline and on the card's pill. */
+  date: string;
   insta: string;
   /** Link text; defaults to "Watch on Insta". */
   watchLabel?: string;
   video: string;
 };
 
+/** Past shows, newest first. */
 export const SHOWS: Show[] = [
   {
-    city: "Club Kanzlei",
-    caption: "Full live performance at Kanzlei Club, Zurich. Watch the whole set in 4K.",
+    name: "Club Kanzlei",
+    place: "Kanzlei Club, Zurich · full set",
+    date: "7 Nov 2026",
     insta: "https://youtu.be/u4l11pQgj48",
     watchLabel: "Watch on YouTube",
     video: "kanzlei",
   },
   {
-    city: "Afro Summer Jam 2026",
-    caption: "Live at Afro Summer Jam 2026. Watch the show on YouTube.",
+    name: "Afro Summer Jam",
+    place: "Landiwiese, Zurich",
+    date: "12 Sep 2026",
     insta: "https://youtu.be/UkSGfwrDQCM",
     watchLabel: "Watch on YouTube",
     video: "afro-summer-jam",
   },
   {
-    city: "Zurich",
-    caption:
-      "It has been a long way from to where we are now, but it still feels like we haven’t gotten anywhere yet so we stay hungry and hungrier.",
+    name: "Ghana Festival",
+    place: "Helvetiaplatz, Zurich",
+    date: "4 Jul 2025",
     insta: "https://www.instagram.com/reel/DL8BALQNdKm/",
     video: "ins-2",
   },
   {
-    city: "Geneva",
-    caption: "Geneva stop was just impossible to imagine @lateenaplummer she the real Diva.",
+    name: "Geneva",
+    place: "Geneva",
+    date: "Jun 2025",
     insta: "https://www.instagram.com/reel/DLNdrX-qHWu/",
     video: "ins-3",
   },
 ];
 
 /** Upcoming shows: names only until dates and venues are confirmed. */
-export const UPCOMING: { name: string; when: string }[] = [
-  { name: "Afro Summer Jam 2027", when: "Date and venue soon" },
-  { name: "Afro-Pfingsten", when: "Date and venue soon" },
-  { name: "Ghana Festival", when: "Date and venue soon" },
+export const UPCOMING: { name: string; when: string; tag: string; note: string; big: string; tone: "sun" | "coral" | "green" }[] = [
+  { name: "Afro Summer Jam 2027", when: "Summer 2027", tag: "Festival", note: "Open air · Switzerland", big: "2027", tone: "sun" },
+  { name: "Afro-Pfingsten", when: "Pfingsten", tag: "Weekender", note: "Pentecost weekend", big: "Soon", tone: "coral" },
+  { name: "Ghana Festival", when: "Date TBA", tag: "Festival", note: "Culture, food and music", big: "Soon", tone: "green" },
 ];
 
 export const STATS = [
